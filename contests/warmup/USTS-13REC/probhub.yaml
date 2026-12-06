@@ -1,0 +1,228 @@
+schema_version: 1
+id: USTS-13REC
+name: 小球融合
+display_name: 小球融合
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std2.cpp 采用 std::map 统计各数值频次并基于折半除法（c/2 生成 2x，c%2 保留）批量处理合并，与 std.cpp 采用小根优先队列（std::priority_queue）的逐对模拟合并互为独立的算法与数据结构实现。
+  brute: []
+  wrong:
+  - file: code/wrong_int.cpp
+    expected:
+      status: WA
+      groups:
+      - overflow
+      forbid:
+      - FAIL
+  - file: code/wrong_single_pass.cpp
+    expected:
+      status: WA
+      groups:
+      - cascade
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - random
+  - '{seed}'
+  - '100'
+  - '1'
+  - '50'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: overflow
+    role: wrong-solution-killer
+    patterns:
+    - secret/overflow*
+    targets:
+    - code/wrong_int.cpp
+  - name: cascade
+    role: wrong-solution-killer
+    patterns:
+    - secret/cascade*
+    targets:
+    - code/wrong_single_pass.cpp
+  recipes:
+  - case: overflow01
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '101'
+    - '100000'
+    - '1000000000'
+    - '1000000000'
+  - case: overflow02
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '102'
+    - '100000'
+    - '800000000'
+    - '1000000000'
+  - case: overflow03
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '103'
+    - '50000'
+    - '500000000'
+    - '1000000000'
+  - case: cascade01
+    generator: code/inmaker.cpp
+    args:
+    - cascade
+    - '201'
+    - '65536'
+    - '1'
+  - case: cascade02
+    generator: code/inmaker.cpp
+    args:
+    - cascade
+    - '202'
+    - '100000'
+    - '1'
+  - case: cascade03
+    generator: code/inmaker.cpp
+    args:
+    - cascade
+    - '203'
+    - '100000'
+    - '3'
+  - case: boundary_n1
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '301'
+    - '1'
+    - n1
+  - case: boundary_n2_same
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '302'
+    - '2'
+    - n2_same
+  - case: boundary_n2_diff
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '303'
+    - '2'
+    - n2_diff
+  - case: small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '401'
+    - '10'
+    - '1'
+    - '20'
+  - case: small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '402'
+    - '20'
+    - '1'
+    - '50'
+  - case: distinct01
+    generator: code/inmaker.cpp
+    args:
+    - distinct
+    - '501'
+    - '1000'
+    - '1000000000'
+  - case: distinct02
+    generator: code/inmaker.cpp
+    args:
+    - distinct
+    - '502'
+    - '10000'
+    - '1000000000'
+  - case: dense01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '601'
+    - '100000'
+    - '1'
+    - '10'
+  - case: dense02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '602'
+    - '100000'
+    - '1'
+    - '100'
+  - case: powers01
+    generator: code/inmaker.cpp
+    args:
+    - powers
+    - '701'
+    - '100000'
+    - '29'
+    - '1'
+  - case: powers02
+    generator: code/inmaker.cpp
+    args:
+    - powers
+    - '702'
+    - '100000'
+    - '29'
+    - '3'
+  - case: sparse01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '801'
+    - '100000'
+    - '1'
+    - '1000000000'
+  - case: sparse02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '802'
+    - '100000'
+    - '1'
+    - '500000000'
+  - case: random01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '901'
+    - '100000'
+    - '1'
+    - '10000'

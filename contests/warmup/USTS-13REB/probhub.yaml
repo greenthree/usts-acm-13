@@ -1,0 +1,233 @@
+schema_version: 1
+id: USTS-13REB
+name: 每日一题打卡
+display_name: 每日一题打卡
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std2.cpp 采用按时打卡集合与全部打卡集合两个布尔数组分别统计，并通过集合差分求得补卡题目数；std.cpp 采用单状态数组三态直接状态转移，两者在算法设计与实现上独立。
+  brute: []
+  wrong:
+  - file: code/wrong_duplicate.cpp
+    expected:
+      status: WA
+      groups:
+      - duplicate
+      forbid:
+      - FAIL
+  - file: code/wrong_overwrite.cpp
+    expected:
+      status: WA
+      groups:
+      - overwrite
+      forbid:
+      - FAIL
+  - file: code/wrong_int_div.cpp
+    expected:
+      status: WA
+      groups:
+      - int_div
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - random
+  - '{seed}'
+  - '100'
+  - '200'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: duplicate
+    role: wrong-solution-killer
+    patterns:
+    - secret/duplicate*
+    targets:
+    - code/wrong_duplicate.cpp
+  - name: overwrite
+    role: wrong-solution-killer
+    patterns:
+    - secret/overwrite*
+    targets:
+    - code/wrong_overwrite.cpp
+  - name: int_div
+    role: wrong-solution-killer
+    patterns:
+    - secret/int_div*
+    targets:
+    - code/wrong_int_div.cpp
+  recipes:
+  - case: duplicate01
+    generator: code/inmaker.cpp
+    args:
+    - duplicate
+    - '101'
+    - '10'
+    - '100'
+  - case: duplicate02
+    generator: code/inmaker.cpp
+    args:
+    - duplicate
+    - '102'
+    - '1000'
+    - '100000'
+  - case: overwrite01
+    generator: code/inmaker.cpp
+    args:
+    - overwrite
+    - '201'
+    - '20'
+    - '50'
+  - case: overwrite02
+    generator: code/inmaker.cpp
+    args:
+    - overwrite
+    - '202'
+    - '1000'
+    - '100000'
+  - case: int_div01
+    generator: code/inmaker.cpp
+    args:
+    - int_div
+    - '301'
+    - '10'
+    - '20'
+    - '1'
+  - case: int_div02
+    generator: code/inmaker.cpp
+    args:
+    - int_div
+    - '302'
+    - '100'
+    - '200'
+    - '2'
+  - case: int_div03
+    generator: code/inmaker.cpp
+    args:
+    - int_div
+    - '303'
+    - '50000'
+    - '100000'
+    - '4'
+  - case: boundary_n1_m1
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '401'
+    - '1'
+    - '1'
+    - '0'
+  - case: boundary_n2_makeup
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '402'
+    - '2'
+    - '1'
+    - '1'
+  - case: all_on_time01
+    generator: code/inmaker.cpp
+    args:
+    - all_on_time
+    - '501'
+    - '100'
+    - '500'
+  - case: all_on_time02
+    generator: code/inmaker.cpp
+    args:
+    - all_on_time
+    - '502'
+    - '100000'
+    - '100000'
+  - case: all_makeup01
+    generator: code/inmaker.cpp
+    args:
+    - all_makeup
+    - '601'
+    - '100'
+    - '500'
+  - case: all_makeup02
+    generator: code/inmaker.cpp
+    args:
+    - all_makeup
+    - '602'
+    - '100000'
+    - '100000'
+  - case: dense01
+    generator: code/inmaker.cpp
+    args:
+    - dense
+    - '701'
+    - '5'
+    - '100000'
+  - case: sparse01
+    generator: code/inmaker.cpp
+    args:
+    - sparse
+    - '801'
+    - '100000'
+    - '10'
+  - case: sparse02
+    generator: code/inmaker.cpp
+    args:
+    - sparse
+    - '802'
+    - '100000'
+    - '100'
+  - case: random_small
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '901'
+    - '50'
+    - '100'
+  - case: random_medium
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '902'
+    - '5000'
+    - '10000'
+  - case: random_large01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '903'
+    - '100000'
+    - '100000'
+  - case: random_large02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '904'
+    - '100000'
+    - '100000'

@@ -1,0 +1,232 @@
+schema_version: 1
+id: USTS-13F
+name: 双生质数
+display_name: 双生质数
+difficulty: 0
+tags: []
+limits:
+  time: 2
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std.cpp 采用埃氏筛质数表并双重循环枚举无平方因子半质数乘积，std2.cpp 采用类埃氏筛的因数计数筛与平方倍数过滤算法，两套解法完全独立实现并对拍差分。
+  brute: []
+  wrong:
+  - file: code/wrong_allow_same.cpp
+    expected:
+      status: WA
+      groups:
+      - allow_same
+      forbid:
+      - FAIL
+  - file: code/wrong_no_square_check.cpp
+    expected:
+      status: WA
+      groups:
+      - no_square
+      forbid:
+      - FAIL
+  - file: code/wrong_off_by_one.cpp
+    expected:
+      status: WA
+      groups:
+      - off_by_one
+      forbid:
+      - FAIL
+  - file: code/wrong_brute.cpp
+    expected:
+      status: TLE
+      groups:
+      - brute_tle
+      forbid:
+      - FAIL
+  - file: code/wrong_overflow_product.cpp
+    expected:
+      status: RE
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: allow_same
+    role: wrong-solution-killer
+    patterns:
+    - secret/killer_same*
+    targets:
+    - code/wrong_allow_same.cpp
+  - name: no_square
+    role: wrong-solution-killer
+    patterns:
+    - secret/killer_nosq*
+    targets:
+    - code/wrong_no_square_check.cpp
+  - name: off_by_one
+    role: wrong-solution-killer
+    patterns:
+    - secret/killer_off*
+    targets:
+    - code/wrong_off_by_one.cpp
+  - name: brute_tle
+    role: wrong-solution-killer
+    patterns:
+    - secret/killer_brute*
+    - secret/random_max*
+    targets:
+    - code/wrong_brute.cpp
+  recipes:
+  - case: boundary01
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '1'
+    - '1'
+    - '{seed}'
+  - case: boundary02
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '2'
+    - '5'
+    - '{seed}'
+  - case: boundary03
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '6'
+    - '10'
+    - '{seed}'
+  - case: boundary04
+    generator: code/inmaker.cpp
+    args:
+    - boundary
+    - '15'
+    - '20'
+    - '{seed}'
+  - case: killer_same01
+    generator: code/inmaker.cpp
+    args:
+    - allow_same_killer
+    - '{seed}'
+  - case: killer_same02
+    generator: code/inmaker.cpp
+    args:
+    - allow_same_killer
+    - '{seed}'
+  - case: killer_same03
+    generator: code/inmaker.cpp
+    args:
+    - allow_same_killer
+    - '{seed}'
+  - case: killer_nosq01
+    generator: code/inmaker.cpp
+    args:
+    - no_square_killer
+    - '{seed}'
+  - case: killer_nosq02
+    generator: code/inmaker.cpp
+    args:
+    - no_square_killer
+    - '{seed}'
+  - case: killer_nosq03
+    generator: code/inmaker.cpp
+    args:
+    - no_square_killer
+    - '{seed}'
+  - case: killer_off01
+    generator: code/inmaker.cpp
+    args:
+    - off_by_one_killer
+    - '{seed}'
+  - case: killer_off02
+    generator: code/inmaker.cpp
+    args:
+    - off_by_one_killer
+    - '{seed}'
+  - case: killer_off03
+    generator: code/inmaker.cpp
+    args:
+    - off_by_one_killer
+    - '{seed}'
+  - case: killer_brute01
+    generator: code/inmaker.cpp
+    args:
+    - brute_killer
+    - '{seed}'
+  - case: random_small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+    - '50'
+    - '{seed}'
+  - case: random_small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '500'
+    - '100'
+    - '{seed}'
+  - case: random_mid01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '10000'
+    - '1000'
+    - '{seed}'
+  - case: random_mid02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '50000'
+    - '5000'
+    - '{seed}'
+  - case: random_large01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '70000'
+    - '20000'
+    - '{seed}'
+  - case: random_large02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '90000'
+    - '50000'
+    - '{seed}'
+  - case: random_max01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100000'
+    - '100000'
+    - '{seed}'

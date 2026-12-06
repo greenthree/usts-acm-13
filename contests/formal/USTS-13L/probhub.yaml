@@ -1,0 +1,203 @@
+schema_version: 1
+id: USTS-13L
+name: 数字重构
+display_name: 数字重构
+difficulty: 0
+tags: []
+limits:
+  time: 2
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: 双指针滑动窗口算法，不依赖 std.cpp 的优先队列大根堆模拟。
+  brute: []
+  wrong:
+  - file: code/wrong.cpp
+    expected:
+      status: WA
+      groups:
+      - no_reduction_killer
+      forbid:
+      - FAIL
+  - file: code/wrong2.cpp
+    expected:
+      status: WA
+      groups:
+      - greedy_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_divide_odd.cpp
+    expected:
+      status: WA
+  - file: code/wrong_global_clear.cpp
+    expected:
+      status: WA
+  - file: code/wrong_int_overflow.cpp
+    expected:
+      status: WA
+  - file: code/wrong_linear_tle.cpp
+    expected:
+      status: WA
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: no_reduction_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/no_reduction_killer*
+    targets:
+    - code/wrong.cpp
+  - name: greedy_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/greedy_killer*
+    targets:
+    - code/wrong2.cpp
+  recipes:
+  - case: no_reduction_killer01
+    generator: code/inmaker.cpp
+    args:
+    - no_reduction_killer
+    - '5'
+    - '100'
+  - case: no_reduction_killer02
+    generator: code/inmaker.cpp
+    args:
+    - no_reduction_killer
+    - '2'
+    - '100000'
+  - case: greedy_killer01
+    generator: code/inmaker.cpp
+    args:
+    - greedy_killer
+    - '5'
+    - '15'
+  - case: greedy_killer02
+    generator: code/inmaker.cpp
+    args:
+    - greedy_killer
+    - '2'
+    - '90000'
+  - case: powers_of_two01
+    generator: code/inmaker.cpp
+    args:
+    - powers_of_two
+    - '5'
+    - '20'
+  - case: powers_of_two02
+    generator: code/inmaker.cpp
+    args:
+    - powers_of_two
+    - '2'
+    - '100000'
+  - case: all_same01
+    generator: code/inmaker.cpp
+    args:
+    - all_same
+    - '5'
+    - '20'
+  - case: all_same02
+    generator: code/inmaker.cpp
+    args:
+    - all_same
+    - '2'
+    - '100000'
+  - case: n_is_1_01
+    generator: code/inmaker.cpp
+    args:
+    - n_is_1
+    - '5'
+  - case: n_is_1_02
+    generator: code/inmaker.cpp
+    args:
+    - n_is_1
+    - '50'
+  - case: extreme01
+    generator: code/inmaker.cpp
+    args:
+    - extreme
+    - '5'
+    - '20'
+  - case: extreme02
+    generator: code/inmaker.cpp
+    args:
+    - extreme
+    - '2'
+    - '100000'
+  - case: random_small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '10'
+    - '20'
+    - '100'
+  - case: random_small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '20'
+    - '50'
+    - '1000'
+  - case: random_mid01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '5'
+    - '1000'
+    - '1000000'
+  - case: random_mid02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '5'
+    - '5000'
+    - '1000000000'
+  - case: random_large01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '2'
+    - '100000'
+    - '1000000000'
+  - case: random_large02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1'
+    - '100000'
+    - '1000000000'
+  - case: manual_min01
+    manual: true
+  - case: manual_min02
+    manual: true
+domjudge:
+  include_pdf: true

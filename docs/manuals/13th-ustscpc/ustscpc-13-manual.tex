@@ -1,0 +1,659 @@
+\documentclass[12pt, a4paper]{ctexart}
+
+% ==================== 宏包引入 ====================
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{titletoc}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=ustsblue, citecolor=black]{hyperref}
+
+% ==================== 赛事基本信息配置区（修改此处即可全局更新） ====================
+\newcommand{\ContestEdition}{第十三届}
+\newcommand{\ContestEditionEn}{13\textsuperscript{th}}
+\newcommand{\PrevEditionCount}{12}
+\newcommand{\ContestName}{苏州科技大学程序设计竞赛}
+\newcommand{\ContestDate}{2026年11月22日}
+
+% 日程时间与地点配置
+\newcommand{\WarmupDate}{2026年11月21日（周六）}
+\newcommand{\WarmupTime}{13:00--15:00}
+\newcommand{\WarmupVenue}{线上举行（平台链接赛前于群内发布）}
+\newcommand{\FormalDate}{2026年11月22日（周日）}
+\newcommand{\CheckinTime}{12:00--13:00}
+\newcommand{\FormalTime}{13:00--16:00}
+\newcommand{\CeremonyTime}{16:00--16:30}
+\newcommand{\ContestVenue}{石湖电子院 B205}
+
+% 报名与奖项配置
+\newcommand{\RegDeadline}{11月15日 23:59}
+\newcommand{\RegUrl}{https://docs.qq.com/form/page/DQ0FDUW5BYWtUaXdQ}
+\newcommand{\NoticeQQGroup}{731584523}
+\newcommand{\NoticeQQUrl}{https://qm.qq.com/q/z50iiTCbfO}
+\newcommand{\QQGroup}{721375856}
+\newcommand{\QQUrl}{https://qm.qq.com/q/tShIY6BRHa}
+\newcommand{\GoldCount}{1}
+\newcommand{\SilverCount}{2}
+\newcommand{\BronzeCount}{3}
+
+% ==================== 颜色定义（苏科大校徽蓝主题） ====================
+\definecolor{ustsblue}{HTML}{0061AE}       % 苏科大标准校徽蓝
+\definecolor{ustsdarkblue}{HTML}{004B87}   % 深蓝辅助色
+\definecolor{ustsheaderbg}{HTML}{E4F0FA}   % 页眉浅蓝微底色（对标参考手册页眉底色）
+\definecolor{ustslightbg}{HTML}{F2F7FC}    % 表格表头浅底色
+\definecolor{exitred}{HTML}{E60012}        % 安全疏散指示红
+\definecolor{exityellow}{HTML}{FFF100}     % 出入口高亮黄
+
+% ==================== 页面边距与版心设置 ====================
+\geometry{
+    a4paper,
+    left=2.3cm,
+    right=2.3cm,
+    top=3.35cm,
+    bottom=2.1cm,
+    headheight=2.5cm,
+    headsep=0.7cm,
+    footskip=0.95cm
+}
+
+% ==================== 页眉与页脚全局样式（复刻参考手册版式） ====================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 顶部全出血浅色横幅页眉 + 双Logo锁排 + 底部主题色分割线
+\fancyhead[C]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        % 顶部浅色背景条
+        \fill[ustsheaderbg] (current page.north west) rectangle ([yshift=-2.3cm]current page.north east);
+        % 底部主题色粗实线与微阴影过渡线
+        \draw[ustsblue, line width=2.2pt] ([yshift=-2.3cm]current page.north west) -- ([yshift=-2.3cm]current page.north east);
+        \draw[ustsblue!35, line width=0.8pt] ([yshift=-2.38cm]current page.north west) -- ([yshift=-2.38cm]current page.north east);
+
+        % 左侧：ACM集训队队徽 + 中文赛事标识组合
+        \node[anchor=west, inner sep=0pt] (hdrlogo) at ([xshift=2.0cm, yshift=-1.15cm]current page.north west) {%
+            \includegraphics[height=1.02cm]{./acm集训队队徽.png}%
+        };
+        \node[anchor=south west, inner sep=0pt, font=\fontsize{13.5pt}{13.5pt}\selectfont\sffamily\bfseries, text=ustsblue!92]
+            at ([xshift=0.26cm, yshift=0.04cm]hdrlogo.east) {USTSCPC};
+        \node[anchor=north west, inner sep=0pt, font=\fontsize{9pt}{9pt}\selectfont\sffamily\bfseries, text=ustsblue!78]
+            at ([xshift=0.28cm, yshift=-0.08cm]hdrlogo.east) {苏州科技大学程序设计竞赛};
+
+        % 右侧：苏州科技大学带字校徽
+        \node[anchor=east, inner sep=0pt] at ([xshift=-2.0cm, yshift=-1.15cm]current page.north east) {%
+            \includegraphics[height=1.20cm]{./usts带字校徽.png}%
+        };
+    \end{tikzpicture}%
+}
+
+% 页脚居中页码
+\fancyfoot[C]{\fontsize{10pt}{12pt}\selectfont\sffamily\thepage}
+
+% ==================== 封面专用字体定义（造字工房力黑体 MFLiHei.ttf） ====================
+\newCJKfontfamily\covertitlecjk[Path=./, Extension=.ttf, FakeStretch=0.88]{MFLiHei}
+\newfontfamily\covertitlelat[Path=./, Extension=.ttf, FakeStretch=0.88]{MFLiHei}
+\newcommand{\covertitlefont}{\covertitlecjk\covertitlelat\renewcommand{\CJKglue}{\hskip 0.08em}}
+
+\newCJKfontfamily\coversubcjk[Path=./, Extension=.ttf, FakeStretch=0.92]{MFLiHei}
+\newcommand{\coversubfont}{\coversubcjk\sffamily\bfseries\renewcommand{\CJKglue}{\hskip 0.08em}}
+
+% ==================== 章节标题与目录格式设置 ====================
+% 自定义无编号居中大标题命令（换页并自动写入目录）
+\newcommand{\manualsection}[1]{%
+    \clearpage
+    \phantomsection
+    \addcontentsline{toc}{section}{#1}%
+    \vspace*{0.05cm}
+    \begin{center}
+        {\fontsize{16.5pt}{21pt}\selectfont\sffamily\bfseries #1}
+    \end{center}
+    \vspace{0.25cm}
+}
+
+% 同页内大标题命令（不换页，自动写入目录）
+\newcommand{\manualsectioninline}[1]{%
+    \vspace{0.45cm}
+    \phantomsection
+    \addcontentsline{toc}{section}{#1}%
+    \begin{center}
+        {\fontsize{16.5pt}{21pt}\selectfont\sffamily\bfseries #1}
+    \end{center}
+    \vspace{0.2cm}
+}
+
+% 二级小标题样式
+\newcommand{\manualsubsection}[1]{%
+    \vspace{0.22cm}
+    \noindent{\fontsize{13pt}{17pt}\selectfont\sffamily\bfseries #1}\par
+    \vspace{0.08cm}
+}
+
+% 目录点线样式（对标参考手册目录页）
+\titlecontents{section}[0pt]
+    {\vspace{0.42cm}\fontsize{13pt}{18pt}\selectfont\sffamily}
+    {}
+    {}
+    {\titlerule*[0.55pc]{.}\contentspage}
+
+% 正文排版微调
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.45}
+
+\begin{document}
+
+% ====================================================================
+%                               封 面 页
+% ====================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture, overlay]
+        % 1. 顶部全出血苏科大蓝主横幅（复刻参考手册顶部色块与双线设计）
+        \fill[ustsblue] (current page.north west) rectangle ([yshift=-6.45cm]current page.north east);
+        \fill[ustsblue] ([yshift=-6.65cm]current page.north west) rectangle ([yshift=-6.78cm]current page.north east);
+
+        % 2. 顶部横幅内：左侧ACM集训队中文标识 + 右侧苏州科技大学反白校徽
+        \node[anchor=west, inner sep=0pt] (covlogo) at ([xshift=2.1cm, yshift=-1.95cm]current page.north west) {%
+            \includegraphics[height=1.15cm]{./acm集训队队徽_cover.png}%
+        };
+        \node[anchor=south west, inner sep=0pt, font=\fontsize{14.5pt}{14.5pt}\selectfont\sffamily\bfseries, text=white]
+            at ([xshift=0.28cm, yshift=0.05cm]covlogo.east) {USTSCPC};
+        \node[anchor=north west, inner sep=0pt, font=\fontsize{9.5pt}{9.5pt}\selectfont\sffamily\bfseries, text=white!90]
+            at ([xshift=0.30cm, yshift=-0.09cm]covlogo.east) {苏州科技大学程序设计竞赛};
+
+        \node[anchor=east, inner sep=0pt] at ([xshift=-2.0cm, yshift=-1.85cm]current page.north east) {%
+            \includegraphics[height=1.32cm]{./usts带字校徽_white.png}%
+        };
+
+        % 3. 顶部横幅内：赛事中文主标题（复刻参考手册封面方正综艺体）
+        \node[anchor=center, align=center] at ([yshift=-4.60cm]current page.north) {%
+            {\covertitlefont\ziju{0.10}\fontsize{29pt}{34pt}\selectfont\color{white}\ContestEdition}\\[0.42cm]
+            {\covertitlefont\ziju{0.10}\fontsize{30pt}{35pt}\selectfont\color{white}苏州科技大学程序设计竞赛}
+        };
+
+        % 4. 页面中部：中文赛事副标题 + 参赛手册大字 + 雕花装饰线 + 日期
+        \node[anchor=center, align=center] at ([yshift=-8.45cm]current page.north) {%
+            {\coversubfont\ziju{0.10}\fontsize{27pt}{32pt}\selectfont\color{ustsblue} ACM 集训队选拔赛}
+        };
+
+        \node[anchor=center, align=center] at ([yshift=-10.85cm]current page.north) {%
+            {\covertitlefont\ziju{0.10}\fontsize{52pt}{58pt}\selectfont\color{ustsblue} 参赛手册}
+        };
+
+        % 复刻参考手册「竞赛手册」下方的对称卷草装饰纹样
+        \node[anchor=center, inner sep=0pt] at ([yshift=-12.15cm]current page.north) {%
+            \includegraphics[width=3.8cm]{./cover_ornament.png}%
+        };
+
+        % 比赛日期
+        \node[anchor=center, align=center] at ([yshift=-13.1cm]current page.north) {%
+            {\fontsize{15.5pt}{20pt}\selectfont\sffamily\bfseries\color{ustsblue} \ContestDate}
+        };
+
+        % 5. 页面底部：主办与承办单位标识栏（复刻参考手册底部标识排布）
+        \node[anchor=south, align=center] at ([yshift=2.1cm]current page.south) {%
+            
+                \begin{tabular}{@{}c@{}}
+                    \begin{tabular}{@{}c@{\hspace{0.2cm}}l@{}}
+                        \raisebox{-0.38\height}{\includegraphics[height=0.78cm]{./acm集训队队徽.png}} &
+                        {\fontsize{11.5pt}{14pt}\selectfont\sffamily\bfseries\color{black!85} 苏州科技大学 ACM 集训队}
+                    \end{tabular}\\[0.18cm]
+                    
+                \end{tabular}
+            
+        };
+    \end{tikzpicture}
+    \mbox{}
+\end{titlepage}
+
+% ====================================================================
+%                               目 录 页
+% ====================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\vspace*{0.2cm}
+\begin{center}
+    {\fontsize{20pt}{26pt}\selectfont\sffamily\bfseries 目\hspace{1.2em}录}
+\end{center}
+\vspace{0.35cm}
+
+{\makeatletter
+\@starttoc{toc}
+\makeatother}
+
+% ====================================================================
+%                           1. 赛 事 简 介
+% ====================================================================
+\manualsection{赛事简介}
+\begin{spacing}{1.38}
+\fontsize{11.5pt}{16.5pt}\selectfont
+
+\manualsubsection{ICPC 国际大学生程序设计竞赛}
+ICPC 国际大学生程序设计竞赛，其前身是由国际计算机学会（ACM）主办的 ACM-ICPC 竞赛，竞赛的历史可以上溯到 1970 年，至今已成功举办 50 届。每年的 ICPC 赛事都会吸引世界范围内数千所高校的数以万计的队伍（三人一队）参与角逐，ICPC 国际大学生程序设计竞赛已经发展成为全球范围内最具影响力的大学生专业竞赛活动。在过去几十年中，APPLE、{AT\&T}、Microsoft、IBM、Google、JetBrain、华为等企业先后担任了 ICPC 竞赛的全球或洲际赞助商，而历届竞赛中的优秀者也大多任职于这些世界顶级的科技公司。
+
+比赛期间，每支参赛队伍使用 1 台计算机在规定时间内现场编写程序解决若干算法问题，程序完成之后当场提交评测机运行，运行的结果会判定为“AC（正确）/ WA（错误）/ TLE（时间超限）/ MLE（内存超限）/ RE（运行错误）”中的一种并及时通知参赛队伍。每队在正确完成一题后，组织者将在其位置上升起一只代表该题颜色的气球。正确解答题目越多且总用时越少的队伍排名越高。每道题用时是从竞赛开始到试题解答被判定为正确为止，期间每一次不正确的代码提交都将被罚时 20 分钟，未正确解答的题目不计时间。
+
+\manualsubsection{JSCPC 江苏省大学生程序设计大赛}
+江苏省大学生程序设计大赛（JSCPC）冠名“华为杯”，是由江苏省计算机学会主办的面向全省高校大学生的计算机类专业旗舰竞赛。大赛自 2016 年创办以来，至今已连续成功举办 11 届，近三年先后由南京大学、南京信息工程大学、东南大学承办。
+
+\manualsubsection{苏州科技大学程序设计竞赛}
+苏州科技大学程序设计竞赛面向全校在籍学生，已成功举办 \PrevEditionCount\ 届。本届校赛采用\textbf{个人赛（单人一机）、ACM 赛制}。参赛选手需在 3 小时内独立完成主办方提供的 $8\sim 11$ 道赛题。本次比赛\textbf{允许携带纸质材料}，\textbf{严禁}连接互联网、浏览本地代码、运行生成式 AI 程序及插件等。比赛旨在选拔校 ACM 集训队队员，表现优异的选手将被选拔入集训队进行后续的培养与学习。
+
+\end{spacing}
+
+% ====================================================================
+%                     2. 校 ACM 集训队简介与赛事风采
+% ====================================================================
+\manualsection{苏州科技大学 ACM 集训队简介}
+\begin{spacing}{1.42}
+\fontsize{11.5pt}{16.8pt}\selectfont
+
+苏州科技大学 ACM 集训队创立于 2019 年，隶属于电子与信息工程学院，由我校电子与信息工程学院程成老师、奚雪峰教授、陆卫忠教授共同指导，学术氛围浓厚，成果颇丰。主要负责组织与选拔优秀学子参与 ICPC、CCPC、JSCPC、CCCC-GPLT 以及蓝桥杯、百度之星等高水平程序设计竞赛：
+\begin{itemize}[leftmargin=2.6em, itemsep=0.15em, topsep=0.15em]
+    \item \textbf{团体算法竞赛}：ICPC 国际大学生程序设计竞赛、CCPC 中国大学生程序设计竞赛、JSCPC 江苏省大学生程序设计大赛、CCCC-GPLT 团体程序设计天梯赛；
+    \item \textbf{个人算法竞赛}：全国软件和信息技术专业人才大赛（蓝桥杯）、CCF CSP 计算机软件能力认证、百度之星程序设计大赛、睿抗机器人开发者大赛等。
+\end{itemize}
+
+集训队日常开展算法专题讲授、寒暑假集训、周末模拟训练赛及赛后复盘研讨，为队员提供专属实验室与丰富的算法学习资源。欢迎全校热爱编程、乐于钻研算法的同学通过本届校赛加入集训队！
+
+\end{spacing}
+
+\vspace{0.2cm}
+\begin{center}
+    {\fontsize{12pt}{15pt}\selectfont\sffamily\bfseries\color{ustsblue} 往届苏州科技大学程序设计竞赛现场风采}\\[0.25cm]
+    \begin{tabular}{@{}c@{\hspace{0.4cm}}c@{}}
+        \includegraphics[width=0.475\textwidth, height=3.45cm]{./1.jpg} &
+        \includegraphics[width=0.475\textwidth, height=3.45cm]{./2.jpg} \\[0.22cm]
+        \includegraphics[width=0.475\textwidth, height=3.45cm]{./3.jpg} &
+        \includegraphics[width=0.475\textwidth, height=3.45cm]{./4.jpg}
+    \end{tabular}
+\end{center}
+
+% ====================================================================
+%                           3. 赛 事 组 织
+% ====================================================================
+\manualsection{赛事组织}
+\begin{spacing}{1.6}
+\fontsize{12pt}{18pt}\selectfont
+
+\noindent{\fontsize{13.5pt}{18pt}\selectfont\sffamily\bfseries 主办单位：}\par
+\noindent 苏州科技大学电子与信息工程学院
+
+\vspace{0.28cm}
+\noindent{\fontsize{13.5pt}{18pt}\selectfont\sffamily\bfseries 承办单位：}\par
+\noindent 苏州科技大学 ACM 集训队
+
+\vspace{0.28cm}
+\noindent{\fontsize{13.5pt}{18pt}\selectfont\sffamily\bfseries 竞赛指导教师：}\par
+\noindent
+\begin{tabular}{@{}p{2.6cm}l@{}}
+    程\hspace{1em}成 & 苏州科技大学 ACM 集训队教练 \\
+\end{tabular}
+
+\vspace{0.28cm}
+\noindent{\fontsize{13.5pt}{18pt}\selectfont\sffamily\bfseries 裁判与技术支持：}\par
+\noindent 苏州科技大学 ACM 集训队裁判组与技术运维组
+
+\vspace{0.28cm}
+\noindent{\fontsize{13.5pt}{18pt}\selectfont\sffamily\bfseries 竞赛命题与审题：}\par
+\noindent 苏州科技大学 ACM 集训队命题组
+
+\vspace{0.28cm}
+\noindent{\fontsize{13.5pt}{18pt}\selectfont\sffamily\bfseries 赛务组织与志愿者团队：}\par
+\noindent 志愿者团队、ACM 集训队赛务组
+
+\end{spacing}
+
+% ====================================================================
+%                       4. 比赛日程与比赛报名
+% ====================================================================
+\manualsection{比赛日程}
+\begin{spacing}{1.20}
+\fontsize{11.5pt}{15.5pt}\selectfont
+
+\noindent 日期：\WarmupDate
+\vspace{0.06cm}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.38}
+    \begin{tabular}{|>{\centering\arraybackslash}m{4.1cm}|>{\centering\arraybackslash}m{6.2cm}|>{\centering\arraybackslash}m{4.5cm}|}
+        \hline
+        \rowcolor{ustslightbg}
+        \textbf{时间} & \textbf{内容} & \textbf{地点} \\
+        \hline
+        \WarmupTime & 热身赛（熟悉在线评测系统） & \WarmupVenue \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\vspace{0.18cm}
+\noindent 日期：\FormalDate
+\vspace{0.06cm}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.38}
+    \begin{tabular}{|>{\centering\arraybackslash}m{4.1cm}|>{\centering\arraybackslash}m{6.2cm}|>{\centering\arraybackslash}m{4.5cm}|}
+        \hline
+        \rowcolor{ustslightbg}
+        \textbf{时间} & \textbf{内容} & \textbf{地点} \\
+        \hline
+        \CheckinTime & 签到入场、调试设备 & \ContestVenue \\
+        \hline
+        \FormalTime & 正式赛 & \ContestVenue \\
+        \hline
+           & 题目讲解 & \\[-0.12cm]
+        \CeremonyTime & 滚榜揭晓 & \ContestVenue\\[-0.12cm]
+           & 颁奖典礼 & \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\vspace{-0.15cm}
+\manualsectioninline{比赛报名}
+\vspace{-0.1cm}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.32}
+    \begin{tabular}{|>{\columncolor{ustslightbg}\bfseries\centering\arraybackslash}m{3.8cm}|>{\arraybackslash}m{11.0cm}|}
+        \hline
+        线上报名链接 & \href{\RegUrl}{\textcolor{ustsblue}{\textbf{点击前往填写参赛报名表}}}（\url{\RegUrl}） \\
+        \hline
+        报名截止时间 & \textbf{\RegDeadline}（请各位参赛选手于截止时间前完成线上报名） \\
+        \hline
+        赛事通知 QQ 群 & 苏州科技大学第十三届程序设计竞赛：\href{\NoticeQQUrl}{\textcolor{ustsblue}{\textbf{\NoticeQQGroup}}}（禁言中，赛事通知与赛位安排将在群内发布） \\
+        \hline
+        赛事交流 QQ 群 & USTS 算法小白交流群：\href{\QQUrl}{\textcolor{ustsblue}{\textbf{\QQGroup}}}（日常算法学习与赛前答疑交流） \\
+        \hline
+        参赛对象与形式 & 面向全校在籍学生，采用\textbf{个人比赛（单人一机）}形式报名参赛。已加入集训队的成员将被视为\textbf{打星参加}（不计入最终奖项评选与奖品颁发）。 \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\end{spacing}
+
+% ====================================================================
+%                           5. 竞 赛 规 则
+% ====================================================================
+\manualsection{竞赛规则}
+\begin{spacing}{1.20}
+\fontsize{10.6pt}{14.8pt}\selectfont
+
+\begin{enumerate}[label=\arabic*、, leftmargin=2.3em, itemsep=0.10em, parsep=0.03em, topsep=0pt]
+    \item \textbf{比赛时长}：3 小时。若出现不可预见的事件可能会略微调整比赛时长，一旦比赛时间长度发生改变，将会以及时并且统一的方式通知所有参赛选手。
+    \item \textbf{赛题设置}：共 $10\sim 13$ 题，题序按难度排列（难度为出题组主观认定难度）。
+    \item \textbf{比赛语言}：支持 C / C++、Python。
+    \item \textbf{赛制规则}：\textbf{个人比赛（单人一机）、ACM 赛制}。赛时在一题通过前每有一次未通过的提交，将受到 20 分钟的罚时。在一题的提交后，无法获得测试点的评测情况，只能得到该次提交总体的结果，仅有 \texttt{Accepted}（\texttt{AC}）为通过。一题的罚时为：自比赛开始至该题通过的时间（分），加上该题通过前的未通过提交数 $\times 20$（分），未正确解答的题目不计时间。
+    \item \textbf{排名规则}：以通过题数为第一关键字降序，总罚时为第二关键字升序。若多名选手过题数相同，罚时低者排名靠前。
+    \item \textbf{封榜机制}：比赛最后一小时进行封榜，封榜之后无法再看到别人新提交的结果，只显示别人有提交，但自己的提交仍然会返回结果。封榜期间的提交结果将在讲题后按排名从下到上一一揭晓，若通过了题目则会向上滚动（滚榜）。
+    \item \textbf{关于气球}：在封榜之前，第一次通过某题时，会获得该题对应颜色的气球。
+    \item \textbf{奖项设置}：设置金奖 \GoldCount\ 名、银奖 \SilverCount\ 名、铜奖 \BronzeCount\ 名。
+    \item \textbf{硬件要求}：\textbf{每位选手需携带一台电脑}（及充电器）入场，确保可连接无线网络。赛时仅限连接指定的局域网。
+    \item \textbf{软件要求}：请确保电脑上有本地 IDE，例如 VS Code、CP Editor、Dev-C++、CLion、PyCharm 等。
+    \item \textbf{饮食安排}：选手可自行携带面包、饼干类食品及饮用水进入赛场。
+    \item \textbf{资料限制}：\textbf{允许携带纸质材料}。严禁浏览本地代码、电子资料、使用手机或运行生成式 AI 程序及插件。违者取消参赛资格。
+    \item \textbf{沟通限制}：\textbf{个人独立参赛，严禁与其他选手进行任何交流或与外界通信}，违者取消参赛资格。赛场内请保持安静，严禁大声喧哗（请克制通过题目后的激动情绪），以免干扰其他选手。
+    \item \textbf{如厕规则}：比赛中途允许上厕所，由工作人员引导，同时只允许一名选手离开赛场前往厕所。
+    \item \textbf{离场规则}：比赛开始半小时后选手可申请提前离场，离场后不得再次进入赛场。
+    \item \textbf{屏幕监考}：比赛全程启用局域网纯网页屏幕录制监考。选手入场后需按现场指引，通过浏览器访问监考系统并\textbf{共享电脑“整个屏幕”}，期间系统\textbf{不开启摄像头及麦克风}。比赛期间请保持推流页面后台常驻，严禁擅自中断或仅共享单窗口；赛后裁判组将调阅屏幕录像核验违规作弊行为。若遇网页误关或网络异常，请立即重新打开推流页面并举手向裁判说明。请在正式赛入场调试期间（11 月 22 日 12:00--13:00）完成系统连接测试（11 月 21 日热身赛为线上进行，不测试线下监考系统）。
+\end{enumerate}
+
+\end{spacing}
+
+% ====================================================================
+%                           6. 比 赛 环 境
+% ====================================================================
+\definecolor{hojorange}{HTML}{FF9900}
+\definecolor{hojgray}{HTML}{909399}
+\definecolor{hojgreen}{HTML}{19BE6B}
+\definecolor{hojblue}{HTML}{2D8CF0}
+\definecolor{hojred}{HTML}{ED3F14}
+\newfontfamily\verdictfont{Arial}
+\newcommand{\verdictbadge}[2]{%
+    \rule[-0.62em]{0pt}{1.82em}%
+    \tikz[baseline=(X.base)] \node[fill=#1, text=white, rounded corners=2.4pt, inner xsep=6pt, inner ysep=2.2pt, text height=1.45ex, text depth=0.32ex, font=\fontsize{8.8pt}{8.8pt}\selectfont\verdictfont] (X) {#2};%
+}
+
+\manualsection{比赛环境}
+\begin{spacing}{1.20}
+\fontsize{11pt}{15.2pt}\selectfont
+
+\noindent
+\begin{tabular}{@{}p{2.4cm}p{13.3cm}@{}}
+    \textbf{比赛终端：} & 每位参赛选手自备 1 台笔记本电脑（请务必携带充电器，建议携带鼠标及插线板） \\[0.06cm]
+    \textbf{网络环境：} & 赛场指定局域网 Wi-Fi（入场签到后公布局域网名称及评测系统访问地址） \\[0.06cm]
+    \textbf{评判系统：} & 校赛局域网在线评测系统（Web 浏览器端提交源代码） \\[0.06cm]
+    \textbf{屏幕监考：} & 轻量化局域网纯网页屏幕监考系统（Web 浏览器全屏推流，不开启摄像头及麦克风） \\
+\end{tabular}
+
+\vspace{0.15cm}
+\noindent\textbf{比赛语言：}
+\begin{itemize}[label=$\circ$, leftmargin=2.8em, itemsep=0.03em, topsep=0.04em]
+    \item \makebox[2.4cm][l]{C}      $\cdot$ \texttt{gcc}（支持 C11 标准，开启 \texttt{-O2} 优化）
+    \item \makebox[2.4cm][l]{C++}    $\cdot$ \texttt{g++}（支持 C++14 / C++17 标准，开启 \texttt{-O2} 优化）
+    \item \makebox[2.4cm][l]{Python} $\cdot$ \texttt{Python 3 / PyPy 3}
+\end{itemize}
+
+\vspace{0.08cm}
+\noindent\textbf{开发工具（本地自备以下之一即可）：}
+\begin{itemize}[label=$\circ$, leftmargin=2.8em, itemsep=0.03em, topsep=0.04em]
+    \item VS Code（\textbf{赛前需彻底禁用 GitHub Copilot、Claude Code 等所有 AI 辅助插件}）
+    \item CP Editor \quad / \quad CLion \quad / \quad PyCharm \quad / \quad Dev-C++ \quad / \quad Code::Blocks
+\end{itemize}
+
+\vspace{0.14cm}
+\noindent\textbf{评测结果（Verdict）判定说明：}
+\vspace{0.06cm}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.18}
+    \fontsize{9.5pt}{12.4pt}\selectfont
+    \begin{tabular}{|>{\centering\arraybackslash}m{3.9cm}|>{\centering\arraybackslash}m{1.15cm}|>{\arraybackslash}m{10.0cm}|}
+        \hline
+        \rowcolor{ustslightbg}
+        \textbf{系统判定结果} & \textbf{简称} & \multicolumn{1}{c|}{\textbf{含义与罚时说明}} \\
+        \hline
+        \verdictbadge{hojorange}{Pending} & — & 您的解答正在排队等待评测（不计入罚时） \\
+        \hline
+        \verdictbadge{hojgray}{Submitted Failed} & — & 您的此次提交失败，请点击重新提交（不计入罚时） \\
+        \hline
+        \verdictbadge{hojgreen}{Compiling} & — & 正在对您的源代码进行编译（评测进行中） \\
+        \hline
+        \verdictbadge{hojblue}{Judging} & — & 正在使用测试数据运行您的程序（评测进行中） \\
+        \hline
+        \verdictbadge{hojorange}{Compile Error} & \textbf{CE} & 无法编译您的源代码，可点击查看编译器报错（不计入罚时） \\
+        \hline
+        \verdictbadge{hojorange}{Presentation Error} & \textbf{PE} & 输出格式不符，请检查空格、换行等空白符（通过后计 20 分钟罚时） \\
+        \hline
+        \verdictbadge{hojgreen}{Accepted} & \textbf{\textcolor{hojgreen}{AC}} & 恭喜！您的解题方法是正确的（通过全部测试点，升起对应气球） \\
+        \hline
+        \verdictbadge{hojred}{Wrong Answer} & \textbf{WA} & 您的程序输出结果与判题程序的答案不符（通过后计 20 分钟罚时） \\
+        \hline
+        \verdictbadge{hojred}{Runtime Error} & \textbf{RE} & 程序异常终止，如段错误、除零或非 0 退出（通过后计 20 分钟罚时） \\
+        \hline
+        \verdictbadge{hojred}{Time Limit Exceeded} & \textbf{TLE} & 您的程序使用的 CPU 时间已超出限制（通过后计 20 分钟罚时） \\
+        \hline
+        \verdictbadge{hojred}{Memory Limit Exceeded} & \textbf{MLE} & 您的程序实际使用的内存已超出限制（通过后计 20 分钟罚时） \\
+        \hline
+        \verdictbadge{hojgray}{System Error} & \textbf{SE} & 糟糕，判题机系统出了问题，请报告给管理员（不计入罚时） \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\end{spacing}
+
+% ====================================================================
+%                           7. 屏幕监考说明
+% ====================================================================
+\manualsection{屏幕监考说明}
+\begin{spacing}{1.18}
+\fontsize{10.5pt}{15.0pt}\selectfont
+
+\noindent
+为保障校赛选拔的公平、公正与学术规范，本次竞赛全面启用\textbf{轻量化局域网网页屏幕监考系统}。系统对赛场选手的电脑屏幕操作进行全程无感记录，赛后由裁判组进行合规抽查与复核。
+
+\vspace{-0.1cm}\manualsubsection{一、零安装与隐私安全保障}
+\begin{itemize}[leftmargin=2.2em, itemsep=0.06em, topsep=0.03em]
+    \item \textbf{纯网页运行，免装软件}：系统基于 HTML5 标准与 WebRTC 协议，选手使用常用浏览器（推荐 Chrome 或 Edge）即可完成推流，\textbf{无需下载或安装任何客户端、驱动程序及浏览器插件}。
+    \item \textbf{严格保护个人隐私}：系统\textbf{仅采集选手电脑屏幕画面}，\textbf{绝不开启任何摄像头，亦不收集麦克风音频}，确保选手个人隐私不受侵犯。
+\end{itemize}
+
+\vspace{-0.1cm}\manualsubsection{二、极简操作三步流程}
+\begin{enumerate}[label=\textbf{第\arabic*步：}, leftmargin=3.4em, itemsep=0.06em, topsep=0.03em]
+    \item \textbf{网络连接与系统访问}：电脑连接赛场指定的局域网 Wi-Fi 后，使用浏览器打开赛前现场公布的监考系统内网网址。
+    \item \textbf{身份核验}：在登录界面输入本人的\textbf{机位号}与\textbf{学号}，核对姓名信息无误后进入推流准备页。
+    \item \textbf{开启全屏共享}：点击【开始共享推流】，在弹出的浏览器权限提示中\textbf{务必选择“整个屏幕（Entire Screen）”}并点击确认；推流成功后将该浏览器页面\textbf{最小化在后台常驻运行}即可，无需后续手动操作。
+\end{enumerate}
+
+\vspace{-0.1cm}\manualsubsection{三、纪律红线与合规审核机制}
+\begin{itemize}[leftmargin=2.2em, itemsep=0.06em, topsep=0.03em]
+    \item \textbf{必须共享整个屏幕}：严禁只选择单个应用窗口或单个浏览器标签页，推流页面必须在赛中全程后台保持运行，严禁擅自中断或关闭。
+    \item \textbf{赛后全程录像机检与人工复审}：赛后技术运维组与裁判组将调阅屏幕录像进行多维审查。凡赛中\textbf{连接非指定外网}、\textbf{运行生成式 AI 工具或辅助插件（如 GitHub Copilot、Claude Code 等）}、\textbf{翻看本地赛前预存代码}者，一律判定为严重作弊，直接取消比赛成绩并通报。
+\end{itemize}
+
+\vspace{-0.1cm}\manualsubsection{四、异常处置与赛前测试说明}
+\begin{itemize}[leftmargin=2.2em, itemsep=0.06em, topsep=0.03em]
+    \item \textbf{意外断开与一键恢复}：若赛中不慎误关推流网页或因网络偶发波动断流，无需慌张，\textbf{重新打开监考网页即可一键快速恢复推流}，并第一时间向赛位附近的现场志愿者或监考老师举手报备，系统不会误判。
+    \item \textbf{赛前调试安排}：\textbf{11 月 21 日（周六）热身赛为线上举行，仅用于熟悉评测系统，不测试线下监考系统}；屏幕监考推流测试将于 \textbf{11 月 22 日（周日）12:00--13:00} 签到入场与设备调试期间，由赛场技术组与志愿者统一指导完成。
+\end{itemize}
+
+\end{spacing}
+
+% ====================================================================
+%                       8. 校园地图与交通建议
+% ====================================================================
+\manualsection{校园地图与交通建议}
+\begin{spacing}{1.32}
+\fontsize{11pt}{15.5pt}\selectfont
+
+\begin{center}
+    {\setlength{\fboxsep}{2pt}\setlength{\fboxrule}{0.6pt}%
+     \fcolorbox{ustsblue!40}{white}{\includegraphics[width=0.97\textwidth]{./地图.png}}}\\[0.15cm]
+    {\fontsize{10pt}{13pt}\selectfont\sffamily\bfseries\color{ustsblue} 石湖校区赛场位置示意图（电子与信息工程学院 B205--206，近二号门）}
+\end{center}
+
+\vspace{0.18cm}
+\noindent{\fontsize{12.5pt}{16.5pt}\selectfont\sffamily\bfseries 一、公交出行建议}\par
+\vspace{0.08cm}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.48}
+    \fontsize{10.5pt}{14.5pt}\selectfont
+    \begin{tabular}{|>{\columncolor{ustslightbg}\bfseries\centering\arraybackslash}m{2.4cm}|>{\arraybackslash}m{12.8cm}|}
+        \hline
+         & \textbf{路线一：}苏科大天平学院站 $\longrightarrow$ \textbf{33 路} $\longrightarrow$ 经贸学院东站 $\longrightarrow$ \textbf{二号门}入校 \\
+        \cline{2-2}
+        \multirow{-2}{*}{天平校区} & \textbf{路线二：}苏科大天平学院站 $\longrightarrow$ \textbf{505 路} $\longrightarrow$ 苏科大石湖校区站 $\longrightarrow$ \textbf{一号门}入校 \\
+        \hline
+        江枫校区 & 苏科大$\cdot$江苏苏州干部学院站 $\longrightarrow$ \textbf{33 路} $\longrightarrow$ 经贸学院东站 $\longrightarrow$ \textbf{二号门}入校 \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\vspace{0.18cm}
+\noindent{\fontsize{12.5pt}{16.5pt}\selectfont\sffamily\bfseries 二、打车出行与路费报销说明}\par
+\vspace{0.06cm}
+
+\begin{itemize}[leftmargin=2.2em, itemsep=0.14em, topsep=0.05em]
+    \item \textbf{报销额度}：跨校区参赛选手可申请往返路费报销，\textbf{每人最高报销 15 元}。
+    \item \textbf{打车建议}：建议选择打车出行的参赛选手\textbf{结伴拼车出行}（可导航至石湖校区\textbf{二号门}，距离赛场最近）。
+    \item \textbf{报销规则}：\textbf{凭打车软件订单截图报销，每笔订单只可报销一次}（请妥善留存乘车支付凭证，结伴打车请勿重复提交同一笔订单）。
+\end{itemize}
+
+\end{spacing}
+
+% ====================================================================
+%              附录：第十三届校程序设计竞赛考纲知识清单
+% ====================================================================
+\manualsection{附录：第十三届校程序设计竞赛考纲知识清单}
+\begin{spacing}{1.18}
+\fontsize{10pt}{14.2pt}\selectfont
+\setlength{\emergencystretch}{2.5em}
+
+\noindent
+本考纲为面向第十三届校程序设计竞赛编写的知识体系清单，旨在指导参赛选手系统掌握程序设计基础语法、常用基础数据结构、经典算法思想及初等数论计算。
+
+\vspace{0.15cm}
+\begin{multicols}{2}
+\manualsubsection{一、程序设计语言与语法基础}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.8em, itemsep=2.5pt, parsep=0pt, topsep=1pt]
+    \item \textbf{标准输入输出与格式控制}
+    \item \textbf{基础数据类型}
+    \item \textbf{顺序结构，选择结构，循环结构}
+    \item \textbf{函数与模块化设计}
+    \item \textbf{结构体与重载运算符}
+\end{enumerate}
+
+\manualsubsection{二、基础数据结构}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.8em, itemsep=2.5pt, parsep=0pt, topsep=1pt]
+    \item \textbf{线性序列（数组）}
+    \item \textbf{二维网格（二维数组）}
+    \item \textbf{字符串处理}
+    \item \textbf{队列（Queue）}
+    \item \textbf{栈（Stack）}
+    \item \textbf{优先队列（堆）}
+\end{enumerate}
+
+\columnbreak
+
+\manualsubsection{三、常用算法思想与模型}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.8em, itemsep=2.5pt, parsep=0pt, topsep=1pt]
+    \item \textbf{模拟算法}
+    \item \textbf{前缀和与差分}
+    \item \textbf{排序算法与应用}
+    \item \textbf{贪心算法}
+    \item \textbf{二分算法}
+    \item \textbf{双指针与滑动窗口}
+    \item \textbf{搜索算法（DFS/BFS）}
+\end{enumerate}
+
+\manualsubsection{四、数学与初等数论基础}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.8em, itemsep=2.5pt, parsep=0pt, topsep=1pt]
+    \item \textbf{整除、因数与倍数}
+    \item \textbf{最大公约数与最小公倍数}
+    \item \textbf{质数与质因数分解}
+    \item \textbf{初等几何与代数计算}
+\end{enumerate}
+\end{multicols}
+
+\end{spacing}
+
+% ====================================================================
+%                               封 底 页
+% ====================================================================
+\clearpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+    % 全出血苏科大蓝封底（复刻参考手册第43页封底设计）
+    \fill[ustsblue] (current page.south west) rectangle (current page.north east);
+
+    % 封底底部左侧：ACM集训队中文标识
+    \node[anchor=west, inner sep=0pt] (backlogo) at ([xshift=2.2cm, yshift=3.2cm]current page.south west) {%
+        \includegraphics[height=1.10cm]{./acm集训队队徽_cover.png}%
+    };
+    \node[anchor=south west, inner sep=0pt, font=\fontsize{14pt}{14pt}\selectfont\sffamily\bfseries, text=white]
+        at ([xshift=0.28cm, yshift=0.05cm]backlogo.east) {USTSCPC};
+    \node[anchor=north west, inner sep=0pt, font=\fontsize{9pt}{9pt}\selectfont\sffamily\bfseries, text=white!90]
+        at ([xshift=0.30cm, yshift=-0.09cm]backlogo.east) {苏州科技大学程序设计竞赛};
+
+    % 封底底部右侧：苏州科技大学反白校徽
+    \node[anchor=east, inner sep=0pt] at ([xshift=-2.2cm, yshift=3.2cm]current page.south east) {%
+        \includegraphics[height=1.28cm]{./usts带字校徽_white.png}%
+    };
+\end{tikzpicture}
+\mbox{}
+
+\end{document}

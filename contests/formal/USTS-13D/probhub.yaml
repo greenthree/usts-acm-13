@@ -1,0 +1,217 @@
+schema_version: 1
+id: USTS-13D
+name: 阈值统计
+display_name: 阈值统计
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std2.cpp 采用分块（Block Decomposition）维护有序段与二分查找加速统计，与 std.cpp 采用的朴素线性扫描算法互为独立实现。
+  brute: []
+  wrong:
+  - file: code/wrong_strictly_greater.cpp
+    expected:
+      status: WA
+      groups:
+      - strictly_greater_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_ignore_update.cpp
+    expected:
+      status: WA
+      groups:
+      - ignore_update_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_1based.cpp
+    expected:
+      status: WA
+      groups:
+      - index_offset_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_bucket_re.cpp
+    expected:
+      status: RE
+      forbid:
+      - FAIL
+  - file: code/wrong_resort_tle.cpp
+    expected:
+      status: TLE
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: strictly_greater_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/strictly_kill*
+    targets:
+    - code/wrong_strictly_greater.cpp
+  - name: ignore_update_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/ignore_update_kill*
+    targets:
+    - code/wrong_ignore_update.cpp
+  - name: index_offset_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/index_kill*
+    targets:
+    - code/wrong_1based.cpp
+  recipes:
+  - case: min01
+    generator: code/inmaker.cpp
+    args:
+    - extreme_min1
+  - case: min02
+    generator: code/inmaker.cpp
+    args:
+    - extreme_min2
+  - case: zero01
+    generator: code/inmaker.cpp
+    args:
+    - extreme_zero
+  - case: max01
+    generator: code/inmaker.cpp
+    args:
+    - extreme_max
+  - case: strictly_kill01
+    generator: code/inmaker.cpp
+    args:
+    - strictly_kill1
+  - case: strictly_kill02
+    generator: code/inmaker.cpp
+    args:
+    - strictly_kill2
+  - case: strictly_kill03
+    generator: code/inmaker.cpp
+    args:
+    - strictly_kill1
+  - case: ignore_update_kill01
+    generator: code/inmaker.cpp
+    args:
+    - ignore_update_kill1
+  - case: ignore_update_kill02
+    generator: code/inmaker.cpp
+    args:
+    - ignore_update_kill2
+  - case: ignore_update_kill03
+    generator: code/inmaker.cpp
+    args:
+    - ignore_update_kill2
+  - case: index_kill01
+    generator: code/inmaker.cpp
+    args:
+    - index_kill1
+  - case: index_kill02
+    generator: code/inmaker.cpp
+    args:
+    - index_kill2
+  - case: rand_small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '10'
+    - '20'
+    - '100'
+  - case: rand_small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '50'
+    - '50'
+    - '1000'
+  - case: rand_mid01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '500'
+    - '500'
+    - '100000'
+  - case: rand_mid02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1000'
+    - '1000'
+    - '1000000000'
+  - case: rand_mid03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '2000'
+    - '2000'
+    - '1000000000'
+  - case: rand_large01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3000'
+    - '3000'
+    - '1000000000'
+  - case: rand_large02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3000'
+    - '3000'
+    - '5'
+  - case: rand_large03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3000'
+    - '3000'
+    - '1000000000'
+  - case: hack_resort
+    generator: code/inmaker.cpp
+    args:
+    - hack_resort
+    - '1'
+  - case: hack_boundary_pn
+    generator: code/inmaker.cpp
+    args:
+    - hack_boundary_pn
+    - '1'
+  - case: hack_equal_x
+    generator: code/inmaker.cpp
+    args:
+    - hack_equal_x
+    - '1'
+domjudge:
+  include_pdf: true

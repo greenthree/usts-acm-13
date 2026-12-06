@@ -1,0 +1,192 @@
+schema_version: 1
+id: USTS-13M
+name: 收束灯带
+display_name: 收束灯带
+difficulty: 0
+tags: []
+limits:
+  time: 2
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: key_implementation
+      note: std2.cpp 采用滚动变量动态维护后缀下界，免去存储后缀数组，并通过循环步进模拟模运算转移，与 std.cpp 的双数组算术转移互为独立实现。
+  brute: []
+  wrong:
+  - file: code/wrong.cpp
+    expected:
+      status: WA
+      groups:
+      - prefix_killer
+      forbid:
+      - FAIL
+  - file: code/wrong2.cpp
+    expected:
+      status: WA
+      groups:
+      - mid_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_no_shrink_diff.cpp
+    expected:
+      status: WA
+  - file: code/wrong_only_ends.cpp
+    expected:
+      status: WA
+  - file: code/wrong_negative_mod.cpp
+    expected:
+      status: WA
+  - file: code/wrong_sim_tle.cpp
+    expected:
+      status: TLE
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: prefix_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/prefix_killer*
+    targets:
+    - code/wrong.cpp
+  - name: mid_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/mid_killer*
+    targets:
+    - code/wrong2.cpp
+  recipes:
+  - case: min01
+    generator: code/inmaker.cpp
+    args:
+    - manual_str
+    - R
+  - case: min02
+    generator: code/inmaker.cpp
+    args:
+    - manual_str
+    - B
+  - case: min03
+    generator: code/inmaker.cpp
+    args:
+    - manual_str
+    - BG
+  - case: small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '10'
+  - case: small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+  - case: pure_r
+    generator: code/inmaker.cpp
+    args:
+    - pure
+    - '1000'
+    - R
+  - case: pure_g
+    generator: code/inmaker.cpp
+    args:
+    - pure
+    - '1000'
+    - G
+  - case: pure_b
+    generator: code/inmaker.cpp
+    args:
+    - pure
+    - '1000'
+    - B
+  - case: prefix_killer01
+    generator: code/inmaker.cpp
+    args:
+    - prefix_killer
+    - '100'
+  - case: prefix_killer02
+    generator: code/inmaker.cpp
+    args:
+    - prefix_killer
+    - '5000'
+  - case: mid_killer01
+    generator: code/inmaker.cpp
+    args:
+    - mid_killer
+    - '1000'
+  - case: mid_killer02
+    generator: code/inmaker.cpp
+    args:
+    - mid_killer
+    - '10000'
+  - case: period01
+    generator: code/inmaker.cpp
+    args:
+    - repeat
+    - '200000'
+    - RGB
+  - case: period02
+    generator: code/inmaker.cpp
+    args:
+    - repeat
+    - '200000'
+    - BGR
+  - case: medium01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '50000'
+  - case: large01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '500000'
+  - case: max_all_r
+    generator: code/inmaker.cpp
+    args:
+    - pure
+    - '1000000'
+    - R
+  - case: max_rand01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1000000'
+  - case: max_rand02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1000000'
+  - case: max_pattern
+    generator: code/inmaker.cpp
+    args:
+    - repeat
+    - '1000000'
+    - RGB

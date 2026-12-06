@@ -1,0 +1,30 @@
+schema_version: 1
+contest:
+  title: 第十三届校赛
+  subtitle: 热身赛
+  author: ''
+typst:
+  directory: typst-statement/热身赛
+  creation_timestamp: 0
+  font_paths:
+  - typst-statement/fonts
+  cover:
+    logo: school-badge.png
+    logo_width: 9cm
+    logo_space_above: 0em
+    logo_space_below: 0em
+problems:
+- id: USTS-13REA
+  directory: USTS-13REA
+- id: USTS-13REB
+  directory: USTS-13REB
+- id: USTS-13REC
+  directory: USTS-13REC
+- id: USTS-13RED
+  directory: USTS-13RED
+lint:
+  forbidden_patterns:
+  - TODO
+  - FIXME
+  - '114514'
+  - 待补充

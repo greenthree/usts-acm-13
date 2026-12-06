@@ -1,0 +1,160 @@
+schema_version: 1
+id: USTS-13RED
+name: 装箱计划
+display_name: 装箱计划
+difficulty: 0
+tags: []
+limits:
+  time: 2
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std2.cpp 采用状压动态规划（Bitmask DP），状态记录当前已装物品集合的最小箱数及最后一个箱子的当前重量，状态转移复杂度为 O(n * 2^n)，与 std.cpp 采用回溯剪枝搜索（DFS + 贪心排序 + 等价状态剪枝）互为完全独立的算法实现。
+  brute:
+  - file: code/brute_partitions.cpp
+    run_on: [search_pressure]
+    expected:
+      status: TLE
+      groups: [search_pressure]
+      forbid: [WA, RE, MLE, OLE, FAIL]
+  wrong:
+  - file: code/wrong_sum.cpp
+    expected:
+      status: WA
+      groups:
+      - sum_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_pair.cpp
+    expected:
+      status: WA
+      groups:
+      - pair_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_first_fit.cpp
+    expected:
+      status: WA
+      groups:
+      - first_fit_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_first_fit_decreasing.cpp
+    expected:
+      status: WA
+      groups: [first_fit_decreasing_killer]
+      all: true
+      forbid: [FAIL]
+  - file: code/wrong_strict_fit.cpp
+    expected:
+      status: WA
+      groups: [exact_fit_killer]
+      all: true
+      forbid: [FAIL]
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: sum_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/case06
+    - secret/half_plus_one
+    targets:
+    - code/wrong_sum.cpp
+  - name: pair_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/case05
+    - secret/all_in_one
+    targets:
+    - code/wrong_pair.cpp
+  - name: first_fit_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/case15
+    targets:
+    - code/wrong_first_fit.cpp
+  - name: first_fit_decreasing_killer
+    role: wrong-solution-killer
+    patterns: [secret/ffd_small, secret/ffd_max]
+    targets: [code/wrong_first_fit_decreasing.cpp]
+  - name: exact_fit_killer
+    role: wrong-solution-killer
+    patterns: [secret/exact_pair, secret/half_capacity, secret/all_in_one]
+    targets: [code/wrong_strict_fit.cpp]
+  - name: search_pressure
+    role: brute-killer
+    patterns: [secret/dfs_pressure]
+    targets: [code/brute_partitions.cpp]
+  recipes:
+  - case: case05
+    manual: true
+  - case: case06
+    manual: true
+  - case: case07
+    manual: true
+  - case: case08
+    manual: true
+  - case: case13
+    manual: true
+  - case: case15
+    manual: true
+  - case: case21
+    manual: true
+  - case: minimum
+    manual: true
+  - case: unit_capacity
+    manual: true
+  - case: exact_pair
+    manual: true
+  - case: over_pair
+    manual: true
+  - case: ffd_small
+    manual: true
+  - case: ffd_max
+    manual: true
+  - case: dfs_pressure
+    manual: true
+  - case: half_plus_one
+    manual: true
+  - case: half_capacity
+    manual: true
+  - case: all_full_items
+    manual: true
+  - case: all_in_one
+    manual: true
+  - case: random_max
+    generator: code/inmaker.cpp
+    args: ["random", "16", "100", "343"]
+  - case: random_small_capacity
+    generator: code/inmaker.cpp
+    args: ["random", "11", "7", "127"]

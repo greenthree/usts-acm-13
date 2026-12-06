@@ -1,0 +1,48 @@
+schema_version: 1
+contest:
+  title: 第十三届校赛
+  subtitle: 正式赛
+  author: ''
+typst:
+  directory: typst-statement/正式赛
+  creation_timestamp: 0
+  font_paths:
+  - typst-statement/fonts
+  cover:
+    logo: school-badge.png
+    logo_width: 9cm
+    logo_space_above: 0em
+    logo_space_below: 0em
+problems:
+- id: USTS-13A
+  directory: USTS-13A
+- id: USTS-13B
+  directory: USTS-13B
+- id: USTS-13C
+  directory: USTS-13C
+- id: USTS-13D
+  directory: USTS-13D
+- id: USTS-13E
+  directory: USTS-13E
+- id: USTS-13F
+  directory: USTS-13F
+- id: USTS-13G
+  directory: USTS-13G
+- id: USTS-13H
+  directory: USTS-13H
+- id: USTS-13I
+  directory: USTS-13I
+- id: USTS-13J
+  directory: USTS-13J
+- id: USTS-13K
+  directory: USTS-13K
+- id: USTS-13L
+  directory: USTS-13L
+- id: USTS-13M
+  directory: USTS-13M
+lint:
+  forbidden_patterns:
+  - TODO
+  - FIXME
+  - '114514'
+  - 待补充

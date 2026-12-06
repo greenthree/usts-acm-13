@@ -1,0 +1,78 @@
+# Compiled binaries & build artifacts
+*.exe
+*.out
+*.o
+*.obj
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Logs & local automation locks
+logs/
+*.log
+.automation/run.lock
+
+# ProbHub local artifacts
+**/.probhub/build.lock
+**/.probhub/build-publish-*/
+**/.probhub/checkpoints/
+**/.probhub/checkpoint-tmp/
+**/.probhub/generation.lock
+**/.probhub/generations/
+**/.probhub/generation-tmp/
+**/.probhub/judge-evidence.lock
+**/.probhub/judge.lock
+**/.probhub/judge-evidence-v1.json
+**/.probhub/judge-evidence-v1.json.*.tmp
+**/.probhub/judge-evidence-v2.json
+**/.probhub/judge-evidence-v2.json.*.tmp
+**/.probhub/judge-qa-evidence.lock
+**/.probhub/judge-qa-evidence-v1.json
+**/.probhub/judge-qa-evidence-v1.json.*.tmp
+**/.probhub/judge-qa-tmp/
+**/.probhub/mutation.lock
+**/.probhub/mutation-evidence-v1.json
+**/.probhub/mutation-evidence-v1.json.*.tmp
+**/.probhub/mutation-evidence-v2.json
+**/.probhub/mutation-evidence-v2.json.*.tmp
+**/.probhub/sandbox-cache-v1.json
+**/.probhub/sandbox-cache-v1.json.tmp
+**/.probhub/stress/
+**/.probhub/gen-manifest.json
+**/.probhub/compile/
+**/.probhub-fixate-*/
+**/.probhub-gen-publish-*/
+**/.probhub-*.typ
+**/meta.json
+**/problem.pdf
+
+# LaTeX build temp files
+*.aux
+*.nav
+*.snm
+*.synctex.gz
+*.toc
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# Contestant PII / spreadsheets / local secrets (never commit)
+*.xlsx
+*.xls
+participants.csv
+seat_cards.pdf
+*名单*
+*座位表*
+*报名*
+.env
+.env.*
+accounts.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db

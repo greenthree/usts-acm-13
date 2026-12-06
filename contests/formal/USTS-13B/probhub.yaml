@@ -1,0 +1,212 @@
+schema_version: 1
+id: USTS-13B
+name: 三数居中
+display_name: 三数居中
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: key_implementation
+      note: std.cpp 采用数组快速排序后取中位下标，std2.cpp 采用三数总和减去最大值和最小值求解，算法与实现相互独立。
+  brute: []
+  wrong:
+  - file: code/wrong_max.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_min.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_overflow.cpp
+    expected:
+      status: WA
+      groups:
+      - overflow
+      forbid:
+      - FAIL
+  - file: code/wrong_descending.cpp
+    expected:
+      status: WA
+      groups:
+      - descending
+      forbid:
+      - FAIL
+  - file: code/wrong_lexical.cpp
+    expected:
+      status: WA
+      groups:
+      - lexical
+      forbid:
+      - FAIL
+  - file: code/wrong_sum_overflow.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_branch_missing.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_init_zero.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - random
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: overflow
+    role: wrong-solution-killer
+    patterns:
+    - secret/overflow*
+    targets:
+    - code/wrong_overflow.cpp
+  - name: descending
+    role: wrong-solution-killer
+    patterns:
+    - secret/descending*
+    targets:
+    - code/wrong_descending.cpp
+  - name: lexical
+    role: wrong-solution-killer
+    patterns:
+    - secret/lexical*
+    targets:
+    - code/wrong_lexical.cpp
+  recipes:
+  - case: overflow01
+    manual: true
+  - case: overflow02
+    manual: true
+  - case: overflow03
+    generator: code/inmaker.cpp
+    args:
+    - overflow_pos
+    - '103'
+  - case: overflow04
+    generator: code/inmaker.cpp
+    args:
+    - overflow_neg
+    - '104'
+  - case: descending01
+    manual: true
+  - case: descending02
+    generator: code/inmaker.cpp
+    args:
+    - descending
+    - '202'
+  - case: descending03
+    generator: code/inmaker.cpp
+    args:
+    - descending
+    - '203'
+  - case: lexical01
+    manual: true
+  - case: lexical02
+    generator: code/inmaker.cpp
+    args:
+    - lexical
+    - '302'
+  - case: lexical03
+    generator: code/inmaker.cpp
+    args:
+    - lexical
+    - '303'
+  - case: boundary01
+    manual: true
+  - case: boundary02
+    manual: true
+  - case: boundary03
+    manual: true
+  - case: random01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '401'
+  - case: random02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '402'
+  - case: random03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '403'
+  - case: random04
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '404'
+  - case: random05
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '405'
+  - case: random06
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '406'
+  - case: random07
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '407'
+  - case: hack_perm_cab
+    generator: code/inmaker.cpp
+    args:
+    - hack_perm_cab
+    - '1'
+  - case: hack_pos_extreme
+    generator: code/inmaker.cpp
+    args:
+    - hack_pos_extreme
+    - '1'
+  - case: hack_neg_extreme
+    generator: code/inmaker.cpp
+    args:
+    - hack_neg_extreme
+    - '1'
+  - case: hack_all_neg
+    generator: code/inmaker.cpp
+    args:
+    - hack_all_neg
+    - '1'
+domjudge:
+  include_pdf: true

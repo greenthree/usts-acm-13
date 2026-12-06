@@ -1,0 +1,208 @@
+schema_version: 1
+id: USTS-13I
+name: 最小直角三角形
+display_name: 最小直角三角形
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: custom
+  validator: code/validator.cpp
+  checker: code/checker.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std.cpp 采用一维投影结合判别式与完全平方数开方加速（复杂度 O(R)），std2.cpp 采用二维网格全平面枚举搜索（复杂度 O(R^2)），两套算法独立实现并差分对拍。
+  brute: []
+  wrong:
+  - file: code/wrong_box_corners.cpp
+    expected:
+      status: WA
+      groups:
+      - box_corners_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_degenerate.cpp
+    expected:
+      status: WA
+      groups:
+      - degenerate_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_no_neg1.cpp
+    expected:
+      status: WA
+      groups:
+      - no_neg1_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_bounded_search.cpp
+    expected:
+      status: WA
+  - file: code/wrong_float_slope.cpp
+    expected:
+      status: WA
+  - file: code/wrong_brute_tle.cpp
+    expected:
+      status: TLE
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: box_corners_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/box_kill*
+    targets:
+    - code/wrong_box_corners.cpp
+  - name: degenerate_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/degenerate_kill*
+    targets:
+    - code/wrong_degenerate.cpp
+  - name: no_neg1_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/no_neg1_kill*
+    targets:
+    - code/wrong_no_neg1.cpp
+  recipes:
+  - case: min01
+    generator: code/inmaker.cpp
+    args:
+    - extreme_min
+  - case: max01
+    generator: code/inmaker.cpp
+    args:
+    - extreme_max
+  - case: box_kill01
+    generator: code/inmaker.cpp
+    args:
+    - box_corners_killer
+  - case: box_kill02
+    generator: code/inmaker.cpp
+    args:
+    - box_corners_killer
+  - case: box_kill03
+    generator: code/inmaker.cpp
+    args:
+    - box_corners_killer
+  - case: degenerate_kill01
+    generator: code/inmaker.cpp
+    args:
+    - no_solution_killer
+  - case: degenerate_kill02
+    generator: code/inmaker.cpp
+    args:
+    - no_solution_killer
+  - case: degenerate_kill03
+    generator: code/inmaker.cpp
+    args:
+    - no_solution_killer
+  - case: no_neg1_kill01
+    generator: code/inmaker.cpp
+    args:
+    - no_solution_killer
+  - case: no_neg1_kill02
+    generator: code/inmaker.cpp
+    args:
+    - no_solution_killer
+  - case: no_neg1_kill03
+    generator: code/inmaker.cpp
+    args:
+    - no_solution_killer
+  - case: rand_small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '10'
+    - '10'
+  - case: rand_small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '20'
+    - '10'
+  - case: rand_mid01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '30'
+    - '50'
+  - case: rand_mid02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '50'
+    - '50'
+  - case: rand_mid03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '50'
+    - '50'
+  - case: rand_large01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+    - '100'
+  - case: rand_large02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+    - '100'
+  - case: rand_large03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+    - '100'
+  - case: rand_large04
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+    - '100'
+  - case: rand_large05
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+    - '100'
+  - case: rand_large06
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100'
+    - '100'
+domjudge:
+  include_pdf: true

@@ -1,0 +1,195 @@
+schema_version: 1
+id: USTS-13A
+name: 秒数拆分
+display_name: 秒数拆分
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: key_implementation
+      note: std2.cpp 采用级联取模与整除逐步提取秒、分、小时，与 std.cpp 采用的直接算术表达式互为独立实现。
+  brute: []
+  wrong:
+  - file: code/wrong.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong2.cpp
+    expected:
+      status: WA
+      groups:
+      - overflow
+      forbid:
+      - FAIL
+  - file: code/wrong3.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong4.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong5.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong6.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - random
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: overflow
+    role: wrong-solution-killer
+    patterns:
+    - secret/overflow*
+    targets:
+    - code/wrong2.cpp
+  recipes:
+  - case: zero01
+    generator: code/inmaker.cpp
+    args:
+    - zero
+    - '1'
+  - case: small01
+    generator: code/inmaker.cpp
+    args:
+    - small
+    - '1'
+  - case: small02
+    generator: code/inmaker.cpp
+    args:
+    - small
+    - '2'
+  - case: minute01
+    generator: code/inmaker.cpp
+    args:
+    - minute
+    - '1'
+  - case: minute02
+    generator: code/inmaker.cpp
+    args:
+    - minute
+    - '2'
+  - case: hour01
+    generator: code/inmaker.cpp
+    args:
+    - exact_hour
+    - '1'
+  - case: hour02
+    generator: code/inmaker.cpp
+    args:
+    - exact_hour
+    - '2'
+  - case: exact_min01
+    generator: code/inmaker.cpp
+    args:
+    - exact_minute
+    - '1'
+  - case: exact_min02
+    generator: code/inmaker.cpp
+    args:
+    - exact_minute
+    - '2'
+  - case: overflow01
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '101'
+  - case: overflow02
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '102'
+  - case: overflow03
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '103'
+  - case: max01
+    generator: code/inmaker.cpp
+    args:
+    - max
+    - '1'
+  - case: large01
+    generator: code/inmaker.cpp
+    args:
+    - large
+    - '1'
+  - case: large02
+    generator: code/inmaker.cpp
+    args:
+    - large
+    - '2'
+  - case: random01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1'
+  - case: random02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '2'
+  - case: random03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+  - case: hack_mod24
+    generator: code/inmaker.cpp
+    args:
+    - hack_mod24
+    - '1'
+  - case: hack_formula
+    generator: code/inmaker.cpp
+    args:
+    - hack_formula
+    - '1'
+  - case: hack_float
+    generator: code/inmaker.cpp
+    args:
+    - hack_float
+    - '1'
+  - case: hack_3600
+    generator: code/inmaker.cpp
+    args:
+    - hack_3600
+    - '1'

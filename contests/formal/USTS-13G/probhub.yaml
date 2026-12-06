@@ -1,0 +1,240 @@
+schema_version: 1
+id: USTS-13G
+name: 截断和
+display_name: 截断和
+difficulty: 0
+tags: []
+limits:
+  time: 2
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: 基于数组升序排序后结合前缀和与二分查找（upper_bound）实现，与 std.cpp 线性判定算法独立。
+  brute: []
+  wrong:
+  - file: code/wrong.cpp
+    expected:
+      status: WA
+      groups:
+      - overflow_killer
+      forbid:
+      - FAIL
+  - file: code/wrong2.cpp
+    expected:
+      status: WA
+      groups:
+      - greedy_killer
+      forbid:
+      - FAIL
+  - file: code/wrong3.cpp
+    expected:
+      status: WA
+      groups:
+      - upper_bound_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_lower_bound1.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_no_impossible_check.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: overflow_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/overflow*
+    targets:
+    - code/wrong.cpp
+  - name: greedy_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/greedy_killer*
+    targets:
+    - code/wrong2.cpp
+  - name: upper_bound_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/bound_sum*
+    - secret/sum_max*
+    targets:
+    - code/wrong3.cpp
+  recipes:
+  - case: bound_sum01
+    manual: true
+  - case: bound_sum02
+    manual: true
+  - case: bound_sum03
+    manual: true
+  - case: bound_sum04
+    manual: true
+  - case: sum_max01
+    generator: code/inmaker.cpp
+    args:
+    - sum_max
+    - '200000'
+    - '1000000000'
+  - case: sum_max02
+    generator: code/inmaker.cpp
+    args:
+    - sum_max
+    - '100000'
+    - '1000000'
+  - case: overflow01
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '200000'
+  - case: overflow02
+    generator: code/inmaker.cpp
+    args:
+    - overflow
+    - '150000'
+  - case: greedy_killer01
+    generator: code/inmaker.cpp
+    args:
+    - greedy_killer
+    - '200000'
+  - case: greedy_killer02
+    generator: code/inmaker.cpp
+    args:
+    - greedy_killer
+    - '50000'
+  - case: boundary_zero01
+    generator: code/inmaker.cpp
+    args:
+    - boundary_zero
+    - '10'
+    - '100'
+  - case: boundary_zero02
+    generator: code/inmaker.cpp
+    args:
+    - boundary_zero
+    - '200000'
+    - '1000000000'
+  - case: impossible01
+    generator: code/inmaker.cpp
+    args:
+    - impossible
+    - '5'
+    - '100'
+  - case: impossible02
+    generator: code/inmaker.cpp
+    args:
+    - impossible
+    - '200000'
+    - '1000000000'
+  - case: extreme_s01
+    generator: code/inmaker.cpp
+    args:
+    - extreme_s
+    - '100000'
+  - case: all_same01
+    generator: code/inmaker.cpp
+    args:
+    - all_same
+    - '100'
+    - '500'
+    - '25000'
+  - case: all_same02
+    generator: code/inmaker.cpp
+    args:
+    - all_same
+    - '200000'
+    - '1000000'
+    - '100000000000'
+  - case: small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '5'
+    - '10'
+    - '60'
+  - case: small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '10'
+    - '100'
+    - '80'
+  - case: random01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1000'
+    - '1000'
+    - '50'
+  - case: random02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '50000'
+    - '100000'
+    - '70'
+  - case: random03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '100000'
+    - '1000000'
+    - '90'
+  - case: random04
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '200000'
+    - '1000000000'
+    - '30'
+  - case: random05
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '200000'
+    - '1000000000'
+    - '85'
+  - case: large_max01
+    generator: code/inmaker.cpp
+    args:
+    - large_max
+    - '200000'
+  - case: manual_min01
+    manual: true
+  - case: manual_min02
+    manual: true
+domjudge:
+  include_pdf: true

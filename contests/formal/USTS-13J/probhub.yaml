@@ -1,0 +1,154 @@
+schema_version: 1
+id: USTS-13J
+name: 限步迷宫
+display_name: 限步迷宫
+difficulty: 0
+tags: []
+limits:
+  time: 2
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: key_implementation
+      note: std2.cpp 采用显式将网格展平为图邻接表建模，使用一维顶点索引与 lambda 闭包递归搜索，与 std.cpp 的二维隐式网格坐标 DFS 互为独立实现。
+  brute: []
+  wrong:
+  - file: code/wrong.cpp
+    expected:
+      status: WA
+      groups:
+      - exact_step_killer
+      forbid:
+      - FAIL
+  - file: code/wrong2.cpp
+    expected:
+      status: WA
+      groups:
+      - detour_killer
+      forbid:
+      - FAIL
+  - file: code/wrong3.cpp
+    expected:
+      status: WA
+      groups:
+      - backtrack_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_1x1_corner.cpp
+    expected:
+      status: WA
+  - file: code/wrong_dp_allow_repeat.cpp
+    expected:
+      status: WA
+  - file: code/wrong_continue_after_end.cpp
+    expected:
+      status: WA
+  - file: code/wrong_start_unvisited.cpp
+    expected:
+      status: WA
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: exact_step_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/case04*
+    targets:
+    - code/wrong.cpp
+  - name: detour_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/case18*
+    targets:
+    - code/wrong2.cpp
+  - name: backtrack_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/case18*
+    targets:
+    - code/wrong3.cpp
+  recipes:
+  - case: case01
+    manual: true
+  - case: case02
+    manual: true
+  - case: case03
+    manual: true
+  - case: case04
+    manual: true
+  - case: case05
+    manual: true
+  - case: case06
+    manual: true
+  - case: case07
+    manual: true
+  - case: case08
+    manual: true
+  - case: case09
+    manual: true
+  - case: case10
+    manual: true
+  - case: case11
+    manual: true
+  - case: case12
+    manual: true
+  - case: case13
+    manual: true
+  - case: case14
+    manual: true
+  - case: case15
+    manual: true
+  - case: case16
+    manual: true
+  - case: case17
+    manual: true
+  - case: case18
+    manual: true
+  - case: case19
+    manual: true
+  - case: case20
+    manual: true
+  - case: case21
+    manual: true
+  - case: case22
+    manual: true
+  - case: case23
+    manual: true
+  - case: case24
+    manual: true
+  - case: case25
+    manual: true
+  - case: case26
+    manual: true
+  - case: case27
+    manual: true
+domjudge:
+  include_pdf: true

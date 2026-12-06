@@ -1,0 +1,213 @@
+schema_version: 1
+id: USTS-13E
+name: 最优序列匹配（Easy Version）
+display_name: 最优序列匹配（Easy Version）
+difficulty: 0
+tags: []
+limits:
+  time: 2
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std2.cpp 采用分治归并排序（Merge Sort）统计逆序对，时间复杂度为 O(n log n)，与 std.cpp 采用的朴素 O(n^2) 双重循环互为独立算法与实现。
+  brute: []
+  wrong:
+  - file: code/wrong_permutation.cpp
+    expected:
+      status: WA
+      groups:
+      - perm_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_desc.cpp
+    expected:
+      status: WA
+      groups:
+      - desc_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_displacement.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_bubble_n3.cpp
+    expected:
+      status: TLE
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - random
+  - '50'
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: perm_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/perm*
+    targets:
+    - code/wrong_permutation.cpp
+  - name: desc_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/desc*
+    targets:
+    - code/wrong_desc.cpp
+  recipes:
+  - case: min01
+    generator: code/inmaker.cpp
+    args:
+    - extreme
+    - min_1
+  - case: min02
+    generator: code/inmaker.cpp
+    args:
+    - extreme
+    - min_2_sorted
+  - case: min03
+    generator: code/inmaker.cpp
+    args:
+    - extreme
+    - min_2_rev
+  - case: bound01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '999'
+  - case: sorted01
+    generator: code/inmaker.cpp
+    args:
+    - sorted
+    - '10'
+    - '1'
+  - case: sorted02
+    generator: code/inmaker.cpp
+    args:
+    - sorted
+    - '2000'
+    - '2'
+  - case: reversed01
+    generator: code/inmaker.cpp
+    args:
+    - reversed
+    - '10'
+    - '3'
+  - case: reversed02
+    generator: code/inmaker.cpp
+    args:
+    - reversed
+    - '2000'
+    - '4'
+  - case: perm01
+    generator: code/inmaker.cpp
+    args:
+    - perm_killer
+    - '50'
+    - '5'
+  - case: perm02
+    generator: code/inmaker.cpp
+    args:
+    - perm_killer
+    - '2000'
+    - '6'
+  - case: desc01
+    generator: code/inmaker.cpp
+    args:
+    - desc_killer
+    - '50'
+    - '7'
+  - case: desc02
+    generator: code/inmaker.cpp
+    args:
+    - desc_killer
+    - '2000'
+    - '8'
+  - case: nearly01
+    generator: code/inmaker.cpp
+    args:
+    - nearly_sorted
+    - '100'
+    - '5'
+    - '9'
+  - case: nearly02
+    generator: code/inmaker.cpp
+    args:
+    - nearly_sorted
+    - '2000'
+    - '50'
+    - '10'
+  - case: rand_small01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '5'
+    - '11'
+  - case: rand_small02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '20'
+    - '12'
+  - case: rand_mid01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '200'
+    - '13'
+  - case: rand_mid02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '500'
+    - '14'
+  - case: rand_max01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '2000'
+    - '15'
+  - case: rand_max02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '2000'
+    - '16'
+  - case: hack_321
+    generator: code/inmaker.cpp
+    args:
+    - hack_321
+    - '1'
+  - case: hack_312
+    generator: code/inmaker.cpp
+    args:
+    - hack_312
+    - '1'

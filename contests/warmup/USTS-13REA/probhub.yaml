@@ -1,0 +1,202 @@
+schema_version: 1
+id: USTS-13REA
+name: 气球去哪了？
+display_name: 气球去哪了？
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: std2.cpp 采用模拟遍历与逐题判定有效气球算法并使用 C 风格 I/O，std.cpp 采用代数公式直接计算，两者在算法设计与实现上独立。
+  brute: []
+  wrong:
+  - file: code/wrong_direct.cpp
+    expected:
+      status: WA
+      groups:
+      - kill_direct
+      forbid:
+      - FAIL
+  - file: code/wrong_off_by_one.cpp
+    expected:
+      status: WA
+      groups:
+      - kill_off_by_one
+      forbid:
+      - FAIL
+  - file: code/wrong_zero.cpp
+    expected:
+      status: WA
+      groups:
+      - kill_zero
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - random
+  - '3'
+  - '13'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: kill_direct
+    role: wrong-solution-killer
+    patterns:
+    - secret/val_*
+    targets:
+    - code/wrong_direct.cpp
+  - name: kill_off_by_one
+    role: wrong-solution-killer
+    patterns:
+    - secret/val_*
+    targets:
+    - code/wrong_off_by_one.cpp
+  - name: kill_zero
+    role: wrong-solution-killer
+    patterns:
+    - secret/val_1*
+    targets:
+    - code/wrong_zero.cpp
+  recipes:
+  - case: val_03
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '3'
+  - case: val_04
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '4'
+  - case: val_05
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '5'
+  - case: val_06
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '6'
+  - case: val_07
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '7'
+  - case: val_08
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '8'
+  - case: val_09
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '9'
+  - case: val_10
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '10'
+  - case: val_11
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '11'
+  - case: val_12
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '12'
+  - case: val_13
+    generator: code/inmaker.cpp
+    args:
+    - exact
+    - '13'
+  - case: rand01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand03
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand04
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand05
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand06
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand07
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand08
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand09
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'
+  - case: rand10
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '3'
+    - '13'

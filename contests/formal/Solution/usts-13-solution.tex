@@ -1,0 +1,315 @@
+\documentclass{beamer}
+\mode<presentation> {
+	\usetheme[footline=none]{Madrid}
+	\usecolortheme{mycolor}
+	
+	% \setbeamertemplate{footline}
+	% 若要删除所有幻灯片中的页脚，请取消注释此行
+	
+	% \setbeamertemplate{footline}[page number]
+	% 若要用简单的幻灯片计数替换所有幻灯片中的页脚，请取消注释此行
+	
+	\setbeamertemplate{navigation symbols}{}
+	% 删除所有幻灯片底部的导航符号
+}
+
+\usepackage{ctex}
+\usepackage[T1]{fontenc}
+\usepackage[bookmarks=true]{hyperref}
+\usepackage{latexsym,amsmath,amssymb,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usefonttheme[onlymath]{serif}
+
+%-----------------------------------
+%	以下为正文
+%-----------------------------------
+\title[正式赛题解]{第十三届苏州科技大学程序设计竞赛\\ 正式赛题解}
+\author{ACM 集训队}
+\institute[USTS]
+{
+	苏州科技大学 \\
+	\medskip
+}
+\date{$2026$年$11$月$22$日}
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+		\begin{figure}[htbp]
+			\begin{center}
+				\includegraphics[scale = 0.18]{./skd.jpg}$ \ \ \ $
+				\includegraphics[scale = 0.32]{./acm.png}
+			\end{center}
+		\end{figure}
+		\vspace{25pt}
+	\end{frame}
+	%-----------------------------------
+	%	开始创建PPT
+	%-----------------------------------
+	
+
+	%================ A ================
+	\begin{frame}
+		\frametitle{A. 秒数拆分}
+		\begin{block}{简要题意}
+			给定非负整数 $t$（$0 \le t \le 10^9$），将其拆分为小时、分钟和秒（分钟与秒均在 $0 \sim 59$ 之间）。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：程序设计语言与语法基础（标准输入输出、顺序结构）。
+			\item 1 小时为 $3600$ 秒，1 分钟为 $60$ 秒，直接利用整除与取模运算即可：
+			$$h = \left\lfloor \frac{t}{3600} \right\rfloor,\quad m = \left\lfloor \frac{t \bmod 3600}{60} \right\rfloor,\quad s = t \bmod 60$$
+			\item 时间复杂度：$O(1)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ B ================
+	\begin{frame}
+		\frametitle{B. 三数居中}
+		\begin{block}{简要题意}
+			给定三个两两不同的整数 $a, b, c$（$-10^9 \le a, b, c \le 10^9$），输出其中大小居中的数。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：程序设计语言与语法基础（基础数据类型、选择结构）、排序算法与应用。
+			\item \textbf{做法一（排序）}：将三个数存入长度为 $3$ 的数组并排序，输出中间元素。
+			\item \textbf{做法二（数学计算）}：直接计算 $a + b + c - \max(a, b, c) - \min(a, b, c)$。
+			\item \textbf{易错点}：做法二中 $a + b + c$ 最大可达 $3 \times 10^9$，会超出 32 位有符号整数（\texttt{int}）范围，需使用 \texttt{long long}。
+			\item 时间复杂度：$O(1)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ C ================
+	\begin{frame}
+		\frametitle{C. 相邻去重}
+		\begin{block}{简要题意}
+			给定长度为 $|s| \le 2 \times 10^5$ 的小写字母字符串 $s$，将每一段连续相同的字符缩短为一个字符并输出。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：基础数据结构（字符串处理）、模拟算法。
+			\item 从左到右遍历字符串 $s$：若当前下标 $i = 0$，或当前字符与前一个字符不同（$s_i \ne s_{i-1}$），则输出 $s_i$（或追加到结果串末尾）。
+			\item 也可直接使用 C++ STL 的 \texttt{std::unique} 或栈的思想维护答案串末尾字符。
+			\item 时间复杂度：$O(|s|)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ D ================
+	\begin{frame}
+		\frametitle{D. 阈值统计}
+		\begin{block}{简要题意}
+			维护长度为 $n$ 的数组 $a$，处理 $q$ 次操作（$1 \le n, q \le 3000$）：
+			\begin{itemize}
+				\item \texttt{1 p}：令 $a_p \gets a_p + 1$；
+				\item \texttt{2 x}：询问数组中有多少个元素满足 $a_i \ge x$。
+			\end{itemize}
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：基础数据结构（线性序列/数组）、模拟算法。
+			\item 观察数据范围 $n, q \le 3000$，$O(nq)$ 的总计算量约为 $9 \times 10^6$，可直接暴力模拟。
+			\item 操作 1 直接 $O(1)$ 执行 \texttt{a[p]++}；操作 2 直接 $O(n)$ 遍历数组统计满足 $a_i \ge x$ 的个数。
+			\item 时间复杂度：$O(nq)$，空间复杂度：$O(n)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ E ================
+	\begin{frame}
+		\frametitle{E. 最优序列匹配（Easy Version）}
+		\begin{block}{简要题意}
+			给定两个 $1 \sim n$（$n \le 2000$）的排列 $A$ 和 $B$，其中 $B$ 严格升序（$b_i = i$）。每次可交换 $A$ 中相邻两元素，求使 $\sum_{i=1}^n a_i b_i$ 最大所需的最少操作次数。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：排序算法与应用、贪心算法。
+			\item 由\textbf{排序不等式}可知，当且仅当 $A$ 与 $B$ 同序（即 $A$ 也变为 $(1, 2, \dots, n)$）时，匹配值 $\sum_{i=1}^n a_i b_i$ 取得最大值。
+			\item 只允许交换相邻元素时，将排列 $A$ 排成升序的最少操作次数，等于序列 $A$ 的\textbf{逆序对总数}（即满足 $1 \le i < j \le n$ 且 $a_i > a_j$ 的数对 $(i, j)$ 个数）。
+			\item 因为 $n \le 2000$，直接二重循环枚举所有 $(i, j)$ 统计逆序对（或模拟冒泡排序计数）即可。
+			\item 时间复杂度：$O(n^2)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ F ================
+	\begin{frame}
+		\frametitle{F. 双生质数}
+		\begin{block}{简要题意}
+			若正整数 $x$ 可表示为两个\textbf{不同}质数的乘积，则称其为“双生质数”。给定 $n, q \le 10^5$，$q$ 次询问区间 $[l, r]$ 内双生质数的个数。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：数学与初等数论基础（质数与质因数分解）、前缀和与差分。
+			\item 使用埃氏筛或线性筛预处理出 $1 \sim n$ 内的所有质数，存入数组 $p$。
+			\item 双重循环枚举两个不同质数 $p_i < p_j$：若 $p_i \times p_j > n$ 则直接 \texttt{break}，否则标记 $\text{is\_twin}[p_i \times p_j] = 1$（注意乘法防溢出）。
+			\item 对标记数组做前缀和：$pre[x] = \sum_{k=1}^x \text{is\_twin}[k]$。
+			\item 每次询问 $[l, r]$，直接 $O(1)$ 输出 $pre[r] - pre[l - 1]$。
+			\item 时间复杂度：$O(n \log \log n + q)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ G ================
+	\begin{frame}
+		\frametitle{G. 截断和}
+		\begin{block}{简要题意}
+			给定 $n$ 个非负整数 $a_1, \dots, a_n$ 和 $S$（$n \le 2 \times 10^5, S \le 10^{18}, a_i \le 10^9$）。定义 $F(x) = \sum_{i=1}^n \min(a_i, x)$，求使 $F(x) \ge S$ 的最小非负整数 $x$，无解输出 $-1$。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：二分算法、基础数据类型（64位整数）。
+			\item \textbf{无解与边界}：当 $x \ge \max a_i$ 时 $F(x) = \sum_{i=1}^n a_i$ 达到上界。若 $\sum a_i < S$ 则无解输出 $-1$。
+			\item \textbf{单调性}：随着 $x$ 增大，每一项 $\min(a_i, x)$ 单调不减，故 $F(x)$ 单调不减。
+			\item 在区间 $[0, \max a_i]$ 上\textbf{二分答案} $x$，每次 $O(n)$ 扫描计算 $F(x)$ 并与 $S$ 比较（计算总和需用 \texttt{long long}）。
+			\item 时间复杂度：$O(n \log(\max a_i))$（也可排序+前缀和做到 $O(n \log n)$）。
+		\end{itemize}
+	\end{frame}
+
+	%================ H ================
+	\begin{frame}
+		\frametitle{H. 最小数位和}
+		\begin{block}{简要题意}
+			定义 $f(x)$ 为 $x$ 的十进制各位数字之和。给定 $n$（$1 \le n < 10^9$），求满足 $n \le m < 10^9$ 且 $f(m)$ 最小的整数 $m$；若有多个，输出最小的 $m$。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：贪心算法、模拟算法。
+			\item 若最优解 $m > n$，设 $m$ 与 $n$ 从高位到低位第一个不同的位置是第 $k$ 位（个位为第 $0$ 位），必有 $m_k > n_k$。
+			\item 为使数位和最小且数值尽量小，最优构造必然是：保留 $n$ 的高位，在第 $k$ 位恰好加 $1$，并将低于第 $k$ 位的所有数位全部置为 $0$。
+			\item 因此候选答案只可能是 $n$ 本身，以及对 $k = 1, 2, \dots, 8$ 向上取整得到的进位数：
+			$$m_k = \left\lceil \frac{n}{10^k} \right\rceil \times 10^k$$
+			\item 在所有满足 $m < 10^9$ 的候选数（至多 $9$ 个）中，取 $f(m)$ 最小、相同时 $m$ 最小者即可。时间复杂度：$O(\log^2 n)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ I ================
+	\begin{frame}
+		\frametitle{I. 最小直角三角形}
+		\begin{block}{简要题意}
+			$T \le 100$ 组数据，给定不同整点 $A(x_1, y_1), B(x_2, y_2)$（坐标范围 $[-100, 100]$）。求整点 $C(x_3, y_3)$ 使得 $\triangle ABC$ 为非退化直角三角形、$\angle ACB = 90^\circ$ 且面积最小；无解输出 $-1$。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：数学与初等数论基础（初等几何与代数计算）、模拟算法。
+			\item \textbf{垂直条件}：$\angle ACB = 90^\circ$ 等价于点 $C$ 在以 $AB$ 为直径的圆上，即 $\overrightarrow{CA} \cdot \overrightarrow{CB} = 0$：
+			$$(x_1 - x_3)(x_2 - x_3) + (y_1 - y_3)(y_2 - y_3) = 0$$
+			\item \textbf{面积与非退化}：用向量叉积计算面积的 $2$ 倍（纯整数运算避免浮点误差）：
+			$$2S = |(x_1 - x_3)(y_2 - y_3) - (y_1 - y_3)(x_2 - x_3)|$$
+			非退化等价于 $2S > 0$（自动排除 $C=A$ 和 $C=B$）。
+		\end{itemize}
+	\end{frame}
+	\begin{frame}
+		\frametitle{I. 最小直角三角形}
+		\begin{itemize}
+			\item \textbf{坐标范围与易错点}：圆心 $M = \left(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2}\right)$，半径 $R = \frac{|AB|}{2} \le 100\sqrt{2} \approx 141.4$。圆上整点可能超出 $[-100, 100]$，但必落在 $[-250, 250]$ 内。
+			\item \textbf{单层枚举优化}：将圆方程两边同乘 $4$ 避免小数：
+			$$(2x_3 - x_1 - x_2)^2 + (2y_3 - y_1 - y_2)^2 = (x_1 - x_2)^2 + (y_1 - y_2)^2$$
+			\item 只需枚举 $x_3 \in [-250, 250]$，令
+			$$D = (x_1 - x_2)^2 + (y_1 - y_2)^2 - (2x_3 - x_1 - x_2)^2$$
+			若 $D \ge 0$ 且 $D$ 为完全平方数（$d = \sqrt{D}$），检查 $y_1 + y_2 \pm d$ 是否为偶数，即可 $O(1)$ 解出 $y_3$ 并更新最小 $2S$。
+			\item 时间复杂度：$O(T \cdot R)$（每组约 $500$ 次枚举）。
+		\end{itemize}
+	\end{frame}
+
+	%================ J ================
+	\begin{frame}
+		\frametitle{J. 限步迷宫}
+		\begin{block}{简要题意}
+			给定 $n \times m$（$1 \le n, m \le 5$）的网格地图（含障碍物 \texttt{\#}），求从 $(1, 1)$ 出发、不重复经过格子、恰好走 $k$（$0 \le k \le 16$）步到达终点 $(n, m)$ 的路径数（到达终点后不能继续移动）。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：基础数据结构（二维网格）、搜索算法（DFS）。
+			\item 网格最多 $25$ 格、步数 $k \le 16$，使用\textbf{深度优先搜索（DFS）+ 回溯}即可。
+			\item \textbf{边界处理}：若到达 $(n, m)$，当且仅当当前步数等于 $k$ 时方案数加 $1$，并立刻 \texttt{return}（禁止离开终点）。注意特判起点即终点且 $k=0$ 的情况。
+			\item \textbf{可行性剪枝}：设当前点到终点的曼哈顿距离 $d = |n - x| + |m - y|$，剩余步数 $rem = k - step$：
+			\begin{itemize}
+				\item 若 $d > rem$，步数不够，直接剪枝；
+				\item 若 $(rem - d) \bmod 2 \ne 0$，由网格奇偶性知无法恰好到达，直接剪枝。
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+
+	%================ K ================
+	\begin{frame}
+		\frametitle{K. 最优序列匹配（Hard Version）}
+		\begin{block}{简要题意}
+			给定长度为 $n$（$n \le 5000$）的两个序列 $A, B$（各自元素互不相同）。每次可交换 $A$ 或 $B$ 中相邻的两个元素，求使 $\sum_{i=1}^n a_i b_i$ 最大所需的最少操作次数。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：排序算法与应用、贪心算法。
+			\item 由排序不等式，匹配值最大当且仅当 $A, B$ 在每个位置上的元素\textbf{排名相同}。
+			\item 先将 $A, B$ 分别离散化为排名排列 $P, Q$（$1 \sim n$ 的排列）。目标是通过交换 $P$ 或 $Q$ 的相邻元素，使 $P$ 和 $Q$ 变为同一个排列 $R$。
+			\item \textbf{关键结论}：对于任意一对排名 $(u, v)$，若它们在 $P$ 和 $Q$ 中相对先后顺序相反，则无论最终目标排列 $R$ 是什么，这对元素在 $P$ 或 $Q$ 中\textbf{至少被交换一次}。
+		\end{itemize}
+	\end{frame}
+	\begin{frame}
+		\frametitle{K. 最优序列匹配（Hard Version）}
+		\begin{itemize}
+			\item 若固定 $Q$ 不动，仅通过交换 $P$ 的相邻元素将 $P$ 变为 $Q$，所需的最少交换次数恰好等于“在 $P$ 和 $Q$ 中相对顺序相反的数对个数”，已经达到了上述理论下界！
+			\item 因此，\textbf{只操作 $A$ 使其匹配 $B$ 的最少次数即为全局最优解}。
+			\item \textbf{实现步骤}：
+			\begin{enumerate}
+				\item 分别对 $A, B$ 排序离散化，得到排名排列 $P, Q$；
+				\item 记录每个排名 $v$ 在 $Q$ 中的位置 $\text{pos}[v]$；
+				\item 构造数组 $C_i = \text{pos}[P_i]$，答案即为数组 $C$ 的\textbf{逆序对总数}。
+			\end{enumerate}
+			\item 本题 $n \le 5000$，二重循环 $O(n^2)$ 统计逆序对即可通过（进阶：可用归并排序优化至 $O(n \log n)$）。
+		\end{itemize}
+	\end{frame}
+
+	%================ L ================
+	\begin{frame}
+		\frametitle{L. 数字重构}
+		\begin{block}{简要题意}
+			$T \le 100$ 组数据，给定长度为 $n$ 的正整数数组 $a$（$\sum n \le 2 \times 10^5, a_i \le 10^9$）。每次可将任意一个元素乘以 $2$，求操作后数组极差（$\max - \min$）的最小值。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：基础数据结构（优先队列/堆）、排序算法与应用、贪心算法。
+			\item \textbf{第一步（向上规约）}：设初始最大值为 $M = \max a_i$。若某元素满足 $2a_i \le M$，将其乘以 $2$ 不会增大最大值，极差一定不劣。故先把所有元素不断乘以 $2$，直到全部落在 $\left(\frac{M}{2}, M\right]$ 内。
+			\item \textbf{第二步（贪心分析）}：规约后若要继续尝试更小极差，只能把当前\textbf{最小值}乘以 $2$。
+			\item 若所有数都被乘以 $2$ 一遍，数组整体翻倍，极差也翻倍，不可能更优；因此每个数在规约后\textbf{至多再乘一次 $2$}。
+		\end{itemize}
+	\end{frame}
+	\begin{frame}
+		\frametitle{L. 数字重构}
+		\begin{itemize}
+			\item \textbf{做法一（小根堆模拟）}：
+			\begin{itemize}
+				\item 将规约后的 $n$ 个数压入小根堆，同时用 \texttt{cur\_max} 维护当前最大值；
+				\item 重复 $n$ 次：取出堆顶最小值 $x$，用 $\texttt{cur\_max} - x$ 更新答案，然后将 $2x$ 入堆并更新 $\texttt{cur\_max} = \max(\texttt{cur\_max}, 2x)$。
+			\end{itemize}
+			\item \textbf{做法二（排序 + 线性扫描）}：
+			\begin{itemize}
+				\item 将规约后的数组升序排序为 $b_1 \le b_2 \le \dots \le b_n = M$；
+				\item 枚举最终最小值为 $b_i$，则 $b_1, \dots, b_{i-1}$ 均乘以 $2$；因 $2b_{i-1} > M = b_n$，当前最大值必为 $2b_{i-1}$，故答案直接为：
+				$$\min\left(b_n - b_1,\ \min_{2 \le i \le n} (2b_{i-1} - b_i)\right)$$
+			\end{itemize}
+			\item \textbf{易错点}：$2a_i$ 可达 $2 \times 10^9$，计算时统一使用 \texttt{long long} 防溢出。
+			\item 时间复杂度：$O(n \log n)$。
+		\end{itemize}
+	\end{frame}
+
+	%================ M ================
+	\begin{frame}
+		\frametitle{M. 收束灯带}
+		\begin{block}{简要题意}
+			$n$ 盏灯（$n \le 10^6$）初始均为 \texttt{R}。每次可选一个非空区间 $[l, r]$ 使区间内灯按 \texttt{R} $\to$ \texttt{G} $\to$ \texttt{B} $\to$ \texttt{R} 变化一次，且每次区间必须是上次区间的子区间（$[l', r'] \subseteq [l, r]$）。求变为目标串 $s$ 的最少操作次数。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{对应考纲}：贪心算法、前缀和与差分思想。
+			\item 将颜色映射为模 $3$ 余数：\texttt{R} $\to 0$，\texttt{G} $\to 1$，\texttt{B} $\to 2$，记第 $i$ 盏灯目标值为 $c_i \in \{0, 1, 2\}$。
+			\item 设第 $i$ 盏灯最终被覆盖了 $h_i$ 次，需满足 $h_i \equiv c_i \pmod 3$。
+			\item \textbf{核心等价转化}：非负序列 $h_1, \dots, h_n$ 能通过 $k$ 次不断收缩的嵌套区间加 $1$ 得到，\textbf{当且仅当} $h$ 是\textbf{单峰序列}（存在峰值 $p$ 满足 $0 \le h_1 \le \dots \le h_p$ 且 $h_p \ge \dots \ge h_n \ge 0$），且操作次数恰为峰值 $h_p$！
+		\end{itemize}
+	\end{frame}
+	\begin{frame}
+		\frametitle{M. 收束灯带}
+		\begin{itemize}
+			\item \textbf{单峰等价性说明}：
+			\begin{itemize}
+				\item 嵌套区间保证覆盖次数从两端向内单调不减，且最大覆盖次数即为总操作数；
+				\item 反之，对任意单峰序列 $h$，第 $t$ 次操作（$1 \le t \le h_p$）选取 $\{i \mid h_i \ge t\}$ 即可构成一组不断收缩的合法区间。
+			\end{itemize}
+			\item \textbf{前后缀贪心}：为使峰值最小，左右两侧均应尽量缓慢爬升。
+			\begin{itemize}
+				\item 定义 $L_i$ 为满足 $0 \le h_1 \le \dots \le h_i$ 且 $h_j \equiv c_j \pmod 3$ 时 $h_i$ 的最小值：
+				$$L_0 = 0,\quad L_i = L_{i-1} + ((c_i - L_{i-1}) \bmod 3)$$
+				\item 对称定义 $R_i$ 为从右向左爬升的最小值：
+				$$R_{n+1} = 0,\quad R_i = R_{i+1} + ((c_i - R_{i+1}) \bmod 3)$$
+			\end{itemize}
+			\item （上式取模均为非负余数 $\in \{0, 1, 2\}$）。枚举峰值位置 $p$，因 $L_p \equiv R_p \equiv c_p \pmod 3$，答案为：
+			$$\text{ans} = \min_{1 \le p \le n} \max(L_p, R_p)$$
+			\item 时间复杂度：$O(n)$，空间复杂度：$O(n)$。
+		\end{itemize}
+	\end{frame}
+
+\end{document}

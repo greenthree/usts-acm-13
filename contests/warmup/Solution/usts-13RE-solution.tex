@@ -1,0 +1,122 @@
+\documentclass{beamer}
+\mode<presentation> {
+	\usetheme[footline=none]{Madrid}
+	\usecolortheme{mycolor}
+	
+	% \setbeamertemplate{footline}
+	% 若要删除所有幻灯片中的页脚，请取消注释此行
+	
+	% \setbeamertemplate{footline}[页码]
+	% 若要用简单的幻灯片计数替换所有幻灯片中的页脚，请取消注释此行
+	
+	\setbeamertemplate{导航符号}{}
+	% 要删除所有幻灯片底部的导航符号，请取消注释此行
+}
+
+\usepackage{ctex, hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[bookmarks=true]{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usefonttheme[onlymath]{serif}
+%-----------------------------------
+%	以下为正文
+%-----------------------------------
+\title[热身赛题解]{第十二届苏州科技大学程序设计竞赛\\ 热身赛题解} 
+
+\author{ACM 集训队}
+\institute[USTS]
+{
+	苏州科技大学 \\
+	\medskip
+}
+\date{$2026$年$11$月$21$日} % 可按需修改日期
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+		\begin{figure}[htbp]
+			\begin{center}
+				\includegraphics[scale = 0.18]{./skd.jpg}$ \ \ \ $
+				\includegraphics[scale = 0.32]{./acm.png}
+			\end{center}
+		\end{figure}
+		\vspace{25pt}
+	\end{frame}
+	%-----------------------------------
+	%	开始创建PPT
+	%-----------------------------------
+	
+	\begin{frame}
+		\frametitle{题目难度}
+		\begin{itemize}
+			\item Easy：A、B\\[1em]
+			\item Medium：C、D\\[1em]
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{A. 气球去哪了？}
+		\begin{block}{简要题意}
+			封榜前共通过 $n$ 道题，其中包含 A、B、C 三题，且前三题不发气球，求最终获得的气球数。
+		\end{block}
+		\begin{itemize}
+			\item 签到题，直接输出 $n - 3$ 即可。
+			\item 时间复杂度 $O(1)$。
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{B. 每日一题打卡}
+		\begin{block}{简要题意}
+			共 $n$ 题，第 $i$ 天当天 AC 第 $i$ 题得 $1$ 分，之后补卡 AC 得 $\frac{1}{3}$ 分，每题仅取最高分。给出 $m$ 条 AC 记录 $(d_j, p_j)$，求总积分（保留 $2$ 位小数）。
+		\end{block}
+		\begin{itemize}
+			\item 用数组 $st[i]$ 记录第 $i$ 题的最高得分状态：$0$ 表示未通过，$1$ 表示补卡，$2$ 表示按时打卡。
+			\item 遍历 $m$ 条记录：
+			\begin{itemize}
+				\item 若 $d_j = p_j$，令 $st[p_j] = 2$；
+				\item 若 $d_j > p_j$，令 $st[p_j] = \max(st[p_j], 1)$。
+			\end{itemize}
+			\item 统计 $st[i] = 2$ 的个数 $c_1$ 与 $st[i] = 1$ 的个数 $c_2$，输出 $c_1 + \dfrac{c_2}{3.0}$（保留 $2$ 位小数）。
+			\item 时间复杂度 $O(n + m)$。
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{C. 小球融合}
+		\begin{block}{简要题意}
+			给定 $n$ 个正整数，任意两个相同的数 $x$ 会融合成一个 $2x$，直到所有数互不相同。从小到大输出最终剩下的数。
+		\end{block}
+		\begin{itemize}
+			\item \textbf{做法一（小根堆）}：将所有数放入小根堆。每次取出堆顶最小值 $x$：
+			\begin{itemize}
+				\item 若此时堆非空且堆顶仍为 $x$，再弹出一个并将 $2x$ 入堆；
+				\item 否则 $x$ 无法再与后续更大的数融合，直接加入答案序列。
+			\end{itemize}
+			\item \textbf{做法二（\texttt{map} 模拟）}：用 \texttt{std::map} 统计每个数的出现次数，从小到大遍历：若有 $c$ 个 $x$，则将 $\lfloor c / 2 \rfloor$ 个 $2x$ 加入 \texttt{map}；若 $c$ 为奇数，则 $x$ 留在最终答案中。
+			\item 注意融合后的数值可能超过 \texttt{int} 范围，需使用 \texttt{long long}。
+			\item 时间复杂度 $O(n \log n)$。
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{D. 装箱计划}
+		\begin{block}{简要题意}
+			有 $n$（$n \le 16$）件物品，第 $i$ 件重 $a_i$。每个箱子承重上限为 $W$，求装下所有物品所需的最少箱子数。
+		\end{block}
+		\begin{itemize}
+			\item $n \le 16$，考虑\textbf{深度优先搜索（DFS）+ 剪枝}。
+			\item \textbf{搜索顺序优化}：将物品按重量\textbf{从大到小}排序，优先决策较重的物品以减少搜索分支。
+			\item 设 $\operatorname{dfs}(u, cnt)$ 表示当前处理到第 $u$ 件物品、已使用 $cnt$ 个箱子，用 $box[i]$ 记录第 $i$ 个箱子当前的载重：
+			\begin{itemize}
+				\item \textbf{最优性剪枝}：若 $cnt \ge ans$，直接返回；
+				\item \textbf{放入已有箱子}：枚举 $1 \le i \le cnt$，若 $box[i] + a_u \le W$，则放入并递归 $\operatorname{dfs}(u + 1, cnt)$；
+				\item \textbf{新开箱子}：将物品放入第 $cnt + 1$ 个箱子，递归 $\operatorname{dfs}(u + 1, cnt + 1)$。
+			\end{itemize}
+			\item 当 $u > n$ 时，用 $cnt$ 更新全局最优解 $ans$ 即可。
+		\end{itemize}
+	\end{frame}
+
+\end{document}

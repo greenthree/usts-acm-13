@@ -1,0 +1,215 @@
+schema_version: 1
+id: USTS-13C
+name: 相邻去重
+display_name: 相邻去重
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: algorithm
+      note: 使用 STL 的 std::unique 双指针覆写算法进行就地去重，不依赖 std.cpp 的逐字符累加构造。
+  brute: []
+  wrong:
+  - file: code/wrong.cpp
+    expected:
+      status: WA
+      groups:
+      - global_killer
+      forbid:
+      - FAIL
+  - file: code/wrong2.cpp
+    expected:
+      status: WA
+      groups:
+      - tail_killer
+      forbid:
+      - FAIL
+  - file: code/wrong_skip_one.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_erase_tle.cpp
+    expected:
+      status: TLE
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - stress
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: global_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/kill_global*
+    targets:
+    - code/wrong.cpp
+  - name: tail_killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/kill_tail*
+    targets:
+    - code/wrong2.cpp
+  recipes:
+  - case: boundary01
+    generator: code/inmaker.cpp
+    args:
+    - single
+    - a
+  - case: boundary02
+    generator: code/inmaker.cpp
+    args:
+    - single
+    - z
+  - case: boundary03
+    generator: code/inmaker.cpp
+    args:
+    - same
+    - '2'
+    - a
+  - case: boundary04
+    generator: code/inmaker.cpp
+    args:
+    - diff_alt
+    - '2'
+    - a
+    - b
+  - case: same01
+    generator: code/inmaker.cpp
+    args:
+    - same
+    - '200000'
+    - a
+  - case: same02
+    generator: code/inmaker.cpp
+    args:
+    - same
+    - '200000'
+    - z
+  - case: diff01
+    generator: code/inmaker.cpp
+    args:
+    - diff_alt
+    - '200000'
+    - a
+    - b
+  - case: diff02
+    generator: code/inmaker.cpp
+    args:
+    - diff_cycle
+    - '200000'
+    - abcdefghijklmnopqrstuvwxyz
+  - case: block_long01
+    generator: code/inmaker.cpp
+    args:
+    - long_blocks
+    - '200000'
+    - '4'
+  - case: block_long02
+    generator: code/inmaker.cpp
+    args:
+    - long_blocks
+    - '200000'
+    - '10'
+  - case: block_short01
+    generator: code/inmaker.cpp
+    args:
+    - short_blocks
+    - '200000'
+    - '2'
+    - '4'
+  - case: block_short02
+    generator: code/inmaker.cpp
+    args:
+    - short_blocks
+    - '200000'
+    - '3'
+    - '6'
+  - case: rand_sparse01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1000'
+    - '26'
+  - case: rand_sparse02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '200000'
+    - '26'
+  - case: rand_dense01
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '1000'
+    - '3'
+  - case: rand_dense02
+    generator: code/inmaker.cpp
+    args:
+    - random
+    - '200000'
+    - '3'
+  - case: kill_global01
+    generator: code/inmaker.cpp
+    args:
+    - kill_global
+    - '1000'
+    - abacaba
+  - case: kill_global02
+    generator: code/inmaker.cpp
+    args:
+    - kill_global
+    - '200000'
+    - abcd
+  - case: kill_tail01
+    generator: code/inmaker.cpp
+    args:
+    - kill_tail
+    - '1000'
+  - case: kill_tail02
+    generator: code/inmaker.cpp
+    args:
+    - kill_tail
+    - '200000'
+  - case: hack_odd_even
+    generator: code/inmaker.cpp
+    args:
+    - hack_odd_even
+    - '1'
+  - case: hack_ababa
+    generator: code/inmaker.cpp
+    args:
+    - hack_ababa
+    - '1'
+domjudge:
+  include_pdf: true

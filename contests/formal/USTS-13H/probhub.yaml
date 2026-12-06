@@ -1,0 +1,215 @@
+schema_version: 1
+id: USTS-13H
+name: 最小数位和
+display_name: 最小数位和
+difficulty: 0
+tags: []
+limits:
+  time: 1
+  memory: 256
+  output: 64
+  processes: 32
+statement:
+  source: problem.md
+judge:
+  type: standard
+  validator: code/validator.cpp
+solutions:
+  accepted:
+  - file: code/std.cpp
+    expected:
+      status: AC
+      all: true
+  - file: code/std2.cpp
+    expected:
+      status: AC
+      all: true
+    independence:
+      from: code/std.cpp
+      basis: key_implementation
+      note: std2.cpp 采用纯算术整除与取模迭代构造各数位候选数，不依赖 std.cpp 的字符串转换与切片。
+  brute: []
+  wrong:
+  - file: code/wrong.cpp
+    expected:
+      status: WA
+      groups:
+      - overflow
+      forbid:
+      - FAIL
+  - file: code/wrong2.cpp
+    expected:
+      status: WA
+      groups:
+      - killer
+      forbid:
+      - FAIL
+  - file: code/wrong_highest_plus1.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_not_min_m.cpp
+    expected:
+      status: WA
+      forbid:
+      - FAIL
+  - file: code/wrong_brute_tle.cpp
+    expected:
+      status: TLE
+      forbid:
+      - FAIL
+stress:
+  generator: code/inmaker.cpp
+  args:
+  - random
+  - '{seed}'
+  rounds: 100
+  accepted: code/std.cpp
+  brute: code/std2.cpp
+generators:
+- code/inmaker.cpp
+data:
+  sample_dir: data/sample
+  secret_dir: data/secret
+  groups:
+  - name: overflow
+    role: wrong-solution-killer
+    patterns:
+    - secret/overflow*
+    targets:
+    - code/wrong.cpp
+  - name: killer
+    role: wrong-solution-killer
+    patterns:
+    - secret/killer*
+    targets:
+    - code/wrong2.cpp
+  recipes:
+  - case: min01
+    generator: code/inmaker.cpp
+    args:
+    - manual
+    - '1'
+  - case: small01
+    generator: code/inmaker.cpp
+    args:
+    - random_range
+    - '2'
+    - '99'
+  - case: small02
+    generator: code/inmaker.cpp
+    args:
+    - random_range
+    - '100'
+    - '999'
+  - case: pow10_01
+    generator: code/inmaker.cpp
+    args:
+    - power10
+    - '1'
+  - case: pow10_02
+    generator: code/inmaker.cpp
+    args:
+    - power10
+    - '4'
+  - case: pow10_03
+    generator: code/inmaker.cpp
+    args:
+    - power10
+    - '8'
+  - case: offset01
+    generator: code/inmaker.cpp
+    args:
+    - power10_offset
+    - '4'
+    - '-1'
+  - case: offset02
+    generator: code/inmaker.cpp
+    args:
+    - power10_offset
+    - '4'
+    - '1'
+  - case: offset03
+    generator: code/inmaker.cpp
+    args:
+    - power10_offset
+    - '8'
+    - '-1'
+  - case: offset04
+    generator: code/inmaker.cpp
+    args:
+    - power10_offset
+    - '8'
+    - '1'
+  - case: overflow01
+    generator: code/inmaker.cpp
+    args:
+    - specific
+    - killer_wrong1_1
+  - case: overflow02
+    generator: code/inmaker.cpp
+    args:
+    - specific
+    - killer_wrong1_2
+  - case: killer01
+    generator: code/inmaker.cpp
+    args:
+    - specific
+    - killer_wrong2_1
+  - case: killer02
+    generator: code/inmaker.cpp
+    args:
+    - specific
+    - killer_wrong2_2
+  - case: killer03
+    generator: code/inmaker.cpp
+    args:
+    - specific
+    - killer_wrong2_3
+  - case: max01
+    generator: code/inmaker.cpp
+    args:
+    - specific
+    - all_nines
+  - case: random01
+    generator: code/inmaker.cpp
+    args:
+    - random_range
+    - '1000'
+    - '1000000'
+  - case: random02
+    generator: code/inmaker.cpp
+    args:
+    - random_range
+    - '1000000'
+    - '100000000'
+  - case: random03
+    generator: code/inmaker.cpp
+    args:
+    - random_range
+    - '100000001'
+    - '999999998'
+  - case: random04
+    generator: code/inmaker.cpp
+    args:
+    - random_range
+    - '100000001'
+    - '999999998'
+  - case: hack_100000012
+    generator: code/inmaker.cpp
+    args:
+    - manual
+    - '100000012'
+  - case: hack_900000012
+    generator: code/inmaker.cpp
+    args:
+    - manual
+    - '900000012'
+  - case: hack_cascade9
+    generator: code/inmaker.cpp
+    args:
+    - manual
+    - '109999999'
+domjudge:
+  include_pdf: true
